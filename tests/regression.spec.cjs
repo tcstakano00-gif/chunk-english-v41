@@ -19,7 +19,7 @@ test('519例文・100チャンク・ワンポイント・既存の組み込み�
   console.log('語数レビュー対象', JSON.stringify(report.shortAudit.review));
 });
 
-test('オフライン起動と既存データの復元検証', async ({ page, context }) => {
+test('オフライン起動と既存データの復元検証', async ({ page, context, browserName }) => {
   await open(page);
   const result = await page.evaluate(() => {
     const history = { id: 1, kind: 'chunk', target: 'Sounds good.', heard: 'Sounds good.', score: 100, feedback: '', date: '2026/12/03' };
@@ -45,8 +45,12 @@ test('オフライン起動と既存データの復元検証', async ({ page, co
     return { before, backup: { history: backup.history, chunkProgress: backup.chunkProgress } };
   });
   expect(result.backup).toEqual(result.before);
-  await context.setOffline(true);
-  await page.reload();
+  // A genuine connection failure reaches the SW in both engines.
+  await page.goto('/?ej-test-network-failure=1');
+  if (browserName === 'chromium') {
+    await context.setOffline(true);
+    await page.reload();
+  }
   await expect(page.locator('meta[name=ej-release]')).toHaveAttribute('content', 'v4.2.4-beta');
   expect(await page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
   expect(await page.evaluate(() => state.history[0]?.score)).toBe(100);

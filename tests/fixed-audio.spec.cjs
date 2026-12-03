@@ -16,7 +16,9 @@ test('固定合成音声100件を実際に端末内ASRへ入力', async ({ page 
       if (!response.ok) throw Error(`fixture missing ${url}`);
       const pcm = await ejLocalTo16k(await response.arrayBuffer());
       const inference = await ejLocalInferPcm(pcm, 'asr-fixed-chunk');
-      return { score: ejScoreWords(inference.text).length ? similarity(target, inference.text) : null, ms: inference.ms };
+      const padded = await ejLocalInferPcm(ejFixtureTransform(pcm, 1), 'asr-fixed-chunk');
+      const score = result => ejScoreWords(result.text).length ? similarity(target, result.text) : null;
+      return { score: score(inference), ms: inference.ms, paddedScore: score(padded), paddedMs: padded.ms };
     };
     const controls = [];
     for (const [id, url, target, expected] of [
