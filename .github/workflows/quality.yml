@@ -1,0 +1,57 @@
+name: English Journey quality
+on:
+  push:
+    branches: [develop]
+  pull_request:
+    branches: [develop]
+  workflow_dispatch:
+    inputs:
+      fixed_audio:
+        description: Run the 100 synthetic WAVs through the public Moonshine model
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install locked test dependencies
+        run: |
+          npm ci --prefix tests
+          cd tests
+          ./node_modules/.bin/playwright install --with-deps chromium webkit
+      - name: Check syntax, manifest, version and public file patterns
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          python3 tests/static-check.py | tee artifacts/verification-results.txt
+      - name: Generate and validate 100 synthetic WAVs
+        run: |
+          set -o pipefail
+          python3 tests/generate-fixtures.py | tee -a artifacts/verification-results.txt
+      - name: Run Chromium and WebKit regression tests
+        env:
+          EJ_RUN_FIXED_AUDIO: ${{ inputs.fixed_audio && '1' || '0' }}
+        run: |
+          set -o pipefail
+          cd tests
+          ./node_modules/.bin/playwright test 2>&1 | tee -a ../artifacts/verification-results.txt
+      - name: Build and verify ZIPs
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p artifacts
+          touch artifacts/verification-results.txt
+          python3 tests/package-release.py artifacts artifacts/verification-results.txt
+          cd artifacts
+          sha256sum -c SHA256SUMS.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: english-journey-quality
+          path: artifacts/
+          if-no-files-found: error
