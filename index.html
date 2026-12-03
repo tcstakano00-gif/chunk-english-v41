@@ -4401,7 +4401,7 @@ function runLocalQualitySelfTest(){
  });
  check('現行例文マスター・公開制御（5シーン）',()=>{let n=0;const keys=new Set();for(const c of BASE_CHUNKS)for(const [sc] of EJ_EXAMPLE_SCENES){const k=ejQualityKey(c.id,sc),g=EJ_QUALITY_GRADE[k],v=EJ_QUALITY_APPROVED[k];keys.add(k);if(!['A','B','C'].includes(g)||((g==='C')!==!v)||ejQualitySceneAvailable(c.id,sc)!==!!v)throw Error('公開制御 '+k);if(v&&!['question','question_ja','answer','answer_ja'].every(f=>typeof v[f]==='string'&&v[f].trim()&&!/[～~]/.test(v[f])))throw Error('例文形式 '+k);n++;}if(Object.keys(EJ_QUALITY_GRADE).some(k=>!keys.has(k))||Object.keys(EJ_QUALITY_APPROVED).some(k=>!keys.has(k)))throw Error('未対応キー');return n;});
  check('登録英文の採点境界・対称性',()=>{let n=0;for(const c of CHUNKS){const a=c.en,b=ejScoreWords(a).join(' ')+' zztesttoken';const ab=similarity(a,b),ba=similarity(b,a);if(similarity(a,'')!==0||similarity('',a)!==0||ab!==ba||ab<0||ab>=100)throw Error('採点境界 '+c.id);n+=3;}return n;});
- check('採点の固定回帰ケース',()=>{const cases=[['I am ready.','I’m ready',100],['I can go','I go can',67],['I can go','I cannot go',86],['Good morning','hello',0],['','',0],['hello hello','hello',67],['Ｇｏｏｄ morning','good morning',100]];for(const [a,b,w] of cases)if(similarity(a,b)!==w)throw Error('固定ケース '+cases.findIndex(x=>x[0]===a&&x[1]===b));return cases.length;});
+ check('採点の固定回帰ケース',()=>{const cases=[['I am ready.','I’m ready',100],['I can go','I go can',67],['I can go','I cannot go',69],['I can’t go','I cannot go',100],['I never said that','I said that',69],['Good morning','hello',0],['','',0],['hello hello','hello',67],['Ｇｏｏｄ morning','good morning',100]];for(const [a,b,w] of cases)if(similarity(a,b)!==w)throw Error('固定ケース '+cases.findIndex(x=>x[0]===a&&x[1]===b));return cases.length;});
  check('無音終了設定・合成入力',()=>{let n=0;for(const [mode,limits] of Object.entries({fast:[700,1000,1600,2000],standard:[900,1500,2200,2600],slow:[1600,2600,3000,3500]}))for(const [i,w] of [2,5,8,12].entries()){const p=ejEndpointPlan(Array(w).fill('a').join(' '),mode);if(p.quietMs!==limits[i]||p.maxMs<10000||p.maxMs>30000)throw Error('終了設定 '+mode+i);const v={plan:p,frames:0,firstVoice:null,lastVoice:0};if(ejEndpointStep(v,0,0)||ejEndpointStep(v,100,.1)||ejEndpointStep(v,120,.1)||ejEndpointStep(v,140,.1))throw Error('早期終了');const t=Math.max(140+p.minSpeechMs,140+p.quietMs);if(!ejEndpointStep(v,t,0))throw Error('終了不能');n++;}return n;});
  check('なめらかさ・無音の合成回帰',()=>{let n=0;for(const [pause,expected] of [[0,100],[200,100],[1000,75],[2000,60]]){const a=new Float32Array((3000+pause)*16);a.fill(.1,0,24000);a.fill(.1,24000+pause*16);if(ejSpeechQuality(a)?.continuity!==expected)throw Error('間の判定 '+pause);n++;}if(ejSpeechQuality(new Float32Array(32000))!==null)throw Error('無音判定');return n+1;});
  check('抑揚計測・未評価の回帰',()=>{const x=new Float32Array(32000);let phase=0;for(let i=0;i<x.length;i++){phase+=2*Math.PI*120*Math.pow(2,i/x.length)/16000;x[i]=.1*Math.sin(phase)}const q=ejPitchFeatures(x);if(!ejPitchMeasured(q)||q.pitchRangeSt<8||q.pitchRangeSt>11||ejPitchFeatures(new Float32Array(32000))!==null||ejRadarMetrics({target:'Good morning',heard:'Good morning',score:100,speechQuality:q})[4]!==null)throw Error('抑揚参考値');return 3;});
@@ -4465,7 +4465,22 @@ function finishListening(){
 }function norm(s){return String(s??'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim()}
 // Only unambiguous contractions; never equate ambiguous 's or 'd, or remove negation.
 function ejScoreWords(s){const expansions={"i'm":"i am","you're":"you are","we're":"we are","they're":"they are","i've":"i have","you've":"you have","we've":"we have","they've":"they have","i'll":"i will","you'll":"you will","he'll":"he will","she'll":"she will","we'll":"we will","they'll":"they will","it's":"it's","isn't":"is not","aren't":"are not","wasn't":"was not","weren't":"were not","don't":"do not","doesn't":"does not","didn't":"did not","can't":"can not","cannot":"can not","couldn't":"could not","won't":"will not","wouldn't":"would not","shouldn't":"should not","haven't":"have not","hasn't":"has not","hadn't":"had not","mustn't":"must not"};return norm(s).split(' ').filter(Boolean).flatMap(w=>(Object.hasOwn(expansions,w)?expansions[w]:w).split(' '))}
-function similarity(a,b){const A=ejScoreWords(a),B=ejScoreWords(b);if(!A.length||!B.length)return 0;let prev=new Uint32Array(B.length+1);for(const w of A){const next=new Uint32Array(B.length+1);for(let j=1;j<=B.length;j++)next[j]=w===B[j-1]?prev[j-1]+1:Math.max(prev[j],next[j-1]);prev=next}const matched=prev[B.length];return matched===A.length&&matched===B.length?100:Math.min(99,Math.round(200*matched/(A.length+B.length)))}
+function similarity(a,b){
+ const A=ejScoreWords(a),B=ejScoreWords(b);
+ if(!A.length||!B.length)return 0;
+ let prev=new Uint32Array(B.length+1);
+ for(const word of A){
+  const next=new Uint32Array(B.length+1);
+  for(let j=1;j<=B.length;j++)next[j]=word===B[j-1]?prev[j-1]+1:Math.max(prev[j],next[j-1]);
+  prev=next;
+ }
+ const matched=prev[B.length];
+ if(matched===A.length&&matched===B.length)return 100;
+ // Explicit negation mismatches must stay below the existing near-match feedback band.
+ const negatives=words=>words.filter(word=>word==='not'||word==='never'||word==='no').join(' ');
+ const cap=negatives(A)===negatives(B)?99:69;
+ return Math.min(cap,Math.round(200*matched/(A.length+B.length)));
+}
 
 function ejSpeechQuality(pcm){
  if(!(pcm instanceof Float32Array)||pcm.length<3200||pcm.some(v=>!Number.isFinite(v)))return null;
