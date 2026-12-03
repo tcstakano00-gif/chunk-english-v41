@@ -5,11 +5,6 @@ on:
   pull_request:
     branches: [develop]
   workflow_dispatch:
-    inputs:
-      fixed_audio:
-        description: Run the 100 synthetic WAVs through the public Moonshine model
-        type: boolean
-        default: false
 permissions:
   contents: read
 jobs:
@@ -21,6 +16,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install locked test dependencies
+        id: browser_setup
         run: |
           npm ci --prefix tests
           cd tests
@@ -35,12 +31,25 @@ jobs:
           set -o pipefail
           python3 tests/generate-fixtures.py | tee -a artifacts/verification-results.txt
       - name: Run Chromium and WebKit regression tests
-        env:
-          EJ_RUN_FIXED_AUDIO: ${{ inputs.fixed_audio && '1' || '0' }}
         run: |
           set -o pipefail
           cd tests
           ./node_modules/.bin/playwright test 2>&1 | tee -a ../artifacts/verification-results.txt
+      - name: Measure synthetic WAV recognition with the public Moonshine model
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          EJ_RUN_FIXED_AUDIO: '1'
+        run: |
+          set -o pipefail
+          cd tests
+          result=0
+          ./node_modules/.bin/playwright test fixed-audio --project=chromium 2>&1 | tee -a ../artifacts/verification-results.txt || result=$?
+          if [ "$result" -ne 0 ]; then
+            echo "::warning::Fixed audio regression is incomplete or has mismatches. See verification-results.txt."
+            exit "$result"
+          fi
       - name: Build and verify ZIPs
         if: ${{ !cancelled() }}
         run: |
