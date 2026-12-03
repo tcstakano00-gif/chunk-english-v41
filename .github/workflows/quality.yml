@@ -1,0 +1,75 @@
+name: English Journey quality
+on:
+  push:
+    branches: [develop]
+  pull_request:
+    branches: [develop]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install locked test dependencies
+        id: browser_setup
+        run: |
+          npm ci --prefix tests
+          cd tests
+          ./node_modules/.bin/playwright install --with-deps chromium webkit
+      - name: Check syntax, manifest, version and public file patterns
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          python3 tests/static-check.py | tee artifacts/verification-results.txt
+      - name: Run Chromium and WebKit regression tests
+        run: |
+          set -o pipefail
+          cd tests
+          ./node_modules/.bin/playwright test 2>&1 | tee -a ../artifacts/verification-results.txt
+      - name: Generate and validate 100 synthetic WAVs
+        id: wav_fixtures
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          {
+            if ! command -v ffmpeg >/dev/null || ! ffmpeg -hide_banner -filters 2>/dev/null | grep -w flite > /dev/null; then
+              sudo apt-get update
+              sudo apt-get install -y ffmpeg
+            fi
+            ffmpeg -version | sed -n '1p'
+            python3 tests/generate-fixtures.py
+          } | tee -a artifacts/verification-results.txt
+      - name: Measure synthetic WAV recognition with the public Moonshine model
+        if: ${{ !cancelled() && steps.wav_fixtures.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          EJ_RUN_FIXED_AUDIO: '1'
+        run: |
+          set -o pipefail
+          cd tests
+          result=0
+          ./node_modules/.bin/playwright test fixed-audio --project=chromium 2>&1 | tee -a ../artifacts/verification-results.txt || result=$?
+          if [ "$result" -ne 0 ]; then
+            echo "::warning::Fixed audio regression is incomplete or has mismatches. See verification-results.txt."
+            exit "$result"
+          fi
+      - name: Build and verify ZIPs
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p artifacts
+          touch artifacts/verification-results.txt
+          python3 tests/package-release.py artifacts artifacts/verification-results.txt
+          cd artifacts
+          sha256sum -c SHA256SUMS.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: english-journey-quality
+          path: artifacts/
+          if-no-files-found: error
