@@ -8,6 +8,29 @@ on:
 permissions:
   contents: read
 jobs:
+  published-archives:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Build versioned archives from the published tag
+        run: |
+          release_tag="$(sed -n 's/.*name="ej-release" content="\(v[0-9.]*-beta\)".*/\1/p' index.html)"
+          if [ -z "$release_tag" ] || ! git show-ref --verify --quiet "refs/tags/$release_tag"; then
+            exit 0
+          fi
+          git worktree add --detach "$RUNNER_TEMP/published-source" "refs/tags/$release_tag"
+          printf 'Published tag: %s\nVerification: %s\n' "$release_tag" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$release_tag" > "$RUNNER_TEMP/published-verification.txt"
+          python3 tests/package-release.py published-archives "$RUNNER_TEMP/published-verification.txt" "$RUNNER_TEMP/published-source"
+          (cd published-archives && sha256sum -c SHA256SUMS.txt)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: english-journey-published-archives
+          path: published-archives/
+          if-no-files-found: ignore
   quality:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -15,6 +38,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Install locked test dependencies
         id: browser_setup
         run: |
