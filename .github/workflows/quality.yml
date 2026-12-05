@@ -8,6 +8,26 @@ on:
 permissions:
   contents: read
 jobs:
+  short-speech:
+    if: ${{ github.event_name == 'pull_request' && startsWith(github.head_ref, 'quality/short-speech') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Compare short speech on Chromium
+        env:
+          EJ_RUN_SHORT_SPEECH: '1'
+        run: |
+          npm ci --prefix tests
+          cd tests
+          ./node_modules/.bin/playwright install --with-deps chromium
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get install -y ffmpeg
+          fi
+          python3 generate-fixtures.py
+          ./node_modules/.bin/playwright test short-speech --project=chromium
   published-archives:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
