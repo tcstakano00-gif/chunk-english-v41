@@ -4,6 +4,7 @@ test.use({ serviceWorkers: 'block' });
 
 test('短い音声で端末内ASRの前処理を比較', async ({ page }) => {
   test.skip(process.env.EJ_RUN_SHORT_SPEECH !== '1', '公開モデルを使う実音声比較');
+  test.setTimeout(240000);
   await page.goto('/');
   await page.waitForFunction(() => typeof ejLocal !== 'undefined');
   const measurements = await page.evaluate(async () => {
@@ -41,6 +42,7 @@ test('短い音声で端末内ASRの前処理を比較', async ({ page }) => {
       ['silence', 'Good', '', null],
     ];
     const rows = [];
+    const inputs = [];
     for (const [id, target, expected, url] of cases) {
       let pcm = new Float32Array(16000);
       if (url) {
@@ -48,6 +50,7 @@ test('短い音声で端末内ASRの前処理を比較', async ({ page }) => {
         if (!response.ok) throw Error(`fixture missing: ${url}`);
         pcm = await ejLocalTo16k(await response.arrayBuffer());
       }
+      inputs.push({ id, target, expected, pcm });
       for (const [mode, transform] of Object.entries(modes)) {
         const result = await ejLocalInferPcm(transform(pcm), 'asr-short-comparison');
         const normalized = ejScoreWords(result.text).join(' ');
@@ -59,9 +62,29 @@ test('短い音声で端末内ASRの前処理を比較', async ({ page }) => {
         });
       }
     }
-    return rows;
+    const baselineRows = rows.slice();
+    try {
+      const { pipeline } = await import(ejLocal.library);
+      await ejLocal.pipe.dispose?.();
+      ejLocal.pipe = await pipeline('automatic-speech-recognition', 'Xenova/whisper-tiny.en', {
+        device: 'wasm', dtype: 'q8',
+      });
+      for (const { id, target, expected, pcm } of inputs) {
+        const result = await ejLocalInferPcm(pcm, 'asr-short-comparison');
+        const transcript = ejScoreWords(result.text).join(' ');
+        rows.push({
+          id, mode: 'whisper-tiny-en', transcript, target, expected,
+          exact: similarity(target, result.text) === 100,
+          correct: transcript === ejScoreWords(expected).join(' '), ms: result.ms,
+        });
+      }
+    } catch (error) {
+      return { rows: baselineRows, alternativeError: String(error?.message || error) };
+    }
+    return { rows, alternativeError: null };
   });
-  expect(measurements).toHaveLength(72);
-  console.log('SHORT_SPEECH_JSON ' + JSON.stringify(measurements));
-  expect(measurements.filter(row => row.id === 'silence' && row.transcript)).toEqual([]);
+  console.log('SHORT_SPEECH_JSON ' + JSON.stringify(measurements.rows));
+  expect(measurements.alternativeError, '別モデルの計測エラー').toBeNull();
+  expect(measurements.rows).toHaveLength(81);
+  expect(measurements.rows.filter(row => row.id === 'silence' && row.transcript)).toEqual([]);
 });
