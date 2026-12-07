@@ -70,6 +70,7 @@ jobs:
           mkdir -p artifacts
           set -o pipefail
           python3 tests/static-check.py | tee artifacts/verification-results.txt
+          if [ -f ios/export-content.py ]; then python3 ios/export-content.py --check; fi
       - name: Run Chromium and WebKit regression tests
         run: |
           set -o pipefail

@@ -2,9 +2,9 @@ const { test, expect } = require('@playwright/test');
 
 async function open(page) {
   await page.goto('/');
-  await page.waitForFunction(() => sessionStorage.getItem("v41_ej4204_sw_controller_reloaded") === "1");
+  await page.waitForFunction(() => sessionStorage.getItem("v41_ej4205_sw_controller_reloaded") === "1");
   await page.waitForFunction(() => typeof state !== "undefined" && Boolean(document.querySelector("#app")?.firstElementChild));
-  await expect(page.locator('meta[name=ej-release]')).toHaveAttribute('content', 'v4.2.4-beta');
+  await expect(page.locator('meta[name=ej-release]')).toHaveAttribute('content', 'v4.2.5-beta');
 }
 
 test('519例文・100チャンク・ワンポイント・既存の組み込み検査', async ({ page }) => {
@@ -51,7 +51,7 @@ test('オフライン起動と既存データの復元検証', async ({ page, co
     await context.setOffline(true);
     await page.reload();
   }
-  await expect(page.locator('meta[name=ej-release]')).toHaveAttribute('content', 'v4.2.4-beta');
+  await expect(page.locator('meta[name=ej-release]')).toHaveAttribute('content', 'v4.2.5-beta');
   expect(await page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
   expect(await page.evaluate(() => state.history[0]?.score)).toBe(100);
 });
@@ -192,3 +192,32 @@ for (const [width, height] of [[375, 667], [390, 740], [390, 844], [414, 896]]) 
     expect(await body.innerHTML()).toBe(pronunciationHelp);
   });
 }
+
+test('一語Whisperの選択、無音と失敗時のフォールバック', async ({ page }) => {
+  await open(page);
+  const outcomes = await page.evaluate(async () => {
+    const pcm = new Float32Array(8000).fill(0.04);
+    const settingsCase = { reference: 'Really?', shortWhisper: true, kind: 'chunk' };
+    let calls = 0;
+    const options = {
+      isCurrent: () => true,
+      loadWhisper: async () => {
+        calls++;
+        return async () => ({ text: 'Really' });
+      },
+      inferDefault: async () => ({ text: 'default' }),
+    };
+    const whisper = await ejInferStudyAudio(pcm, settingsCase, options);
+    const disabled = await ejInferStudyAudio(pcm, { ...settingsCase, shortWhisper: false }, options);
+    const sentence = await ejInferStudyAudio(pcm, { ...settingsCase, reference: 'Sounds good' }, options);
+    const silent = await ejInferStudyAudio(new Float32Array(8000), settingsCase, options);
+    const fallback = await ejInferStudyAudio(pcm, settingsCase, {
+      ...options, loadWhisper: async () => { throw Error('unavailable'); },
+    });
+    return { text: whisper.text, method: whisper.method, calls, disabled: disabled.text, sentence: sentence.text, silent: silent.text, fallback: fallback.text };
+  });
+  expect(outcomes).toEqual({
+    text: 'Really', method: 'on-device-whisper-tiny-en', calls: 1,
+    disabled: 'default', sentence: 'default', silent: '', fallback: 'default',
+  });
+});
