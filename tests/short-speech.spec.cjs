@@ -88,3 +88,56 @@ test('短い音声で端末内ASRの前処理を比較', async ({ page }) => {
   expect(measurements.rows).toHaveLength(81);
   expect(measurements.rows.filter(row => row.id === 'silence' && row.transcript)).toEqual([]);
 });
+
+test('Reallyの固定音声対照でWhisperの録音前後の余白を比較', async ({ page }) => {
+  test.skip(process.env.EJ_RUN_SHORT_SPEECH !== '1', '公開モデルを使う実音声比較');
+  test.setTimeout(240000);
+  await page.goto('/');
+  await page.waitForFunction(() => typeof ejLoadShortWhisper === 'function');
+  const rows = await page.evaluate(async () => {
+    const whisper = await ejLoadShortWhisper();
+    // Simulate the quiet interval before recording auto-stop.
+    function insertQuiet(pcm) {
+      const audio = new Float32Array(pcm.length + 16000);
+      audio.set(pcm, 1600);
+      return audio;
+    }
+    function trimQuiet(pcm) {
+      const size = 320, margin = 1600;
+      let start = -1, end = 0;
+      for (let i = 0; i < pcm.length; i += size) {
+        const frame = pcm.subarray(i, i + size);
+        const { rmsDb } = ejLocalLevel(frame);
+        if (rmsDb < -46) continue;
+        if (start < 0) start = i;
+        end = i + frame.length;
+      }
+      return start < 0 ? pcm : pcm.subarray(Math.max(0, start - margin), Math.min(pcm.length, end + margin));
+    }
+    const results = [];
+    for (const voice of ['slt', 'rms', 'awb']) {
+      for (const [phrase, expected, target] of [
+        ['really', 'Really', 'Really'], ['riley', 'Riley', 'Really'],
+        ['nearly', 'Nearly', 'Really'], ['really-good', 'Really good', 'Really'],
+        ['exactly', 'Exactly', 'Exactly'],
+      ]) {
+        const response = await fetch(`./tests/generated-audio/short-${phrase}-${voice}.wav`);
+        if (!response.ok) throw Error(`missing fixture: ${phrase} / ${voice}`);
+        const pcm = insertQuiet(await ejLocalTo16k(await response.arrayBuffer()));
+        for (const [mode, audio] of [['as-recorded', pcm], ['trim-quiet', trimQuiet(pcm)]]) {
+          const start = performance.now();
+          const result = await whisper(audio);
+          const transcript = ejScoreWords(result?.text).join(' ');
+          results.push({
+            phrase, voice, mode, transcript,
+            expected: ejScoreWords(expected).join(' '), score: similarity(target, transcript),
+            ms: Math.round(performance.now() - start),
+          });
+        }
+      }
+    }
+    return results;
+  });
+  expect(rows).toHaveLength(30);
+  console.log('REALLY_SPEECH_JSON ' + JSON.stringify(rows));
+});
