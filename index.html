@@ -4123,6 +4123,7 @@ async function ejInferStudyAudio(pcm,s,{loadWhisper=ejLoadShortWhisper,inferDefa
  const levels=ejLocalLevel(pcm);
  if(levels.rmsDb<-65)return {text:'',levels};
  if(ejUsesShortWhisper(s.reference,s.shortWhisper)){
+  speechDiag('short-input-level',s.kind,'duration-ms='+Math.round(pcm.length/16)+',rms='+levels.rmsDb+',peak='+levels.peakDb+',clipped='+levels.clippedSamples);
   const start=performance.now();
   try{
    const whisper=await loadWhisper();
