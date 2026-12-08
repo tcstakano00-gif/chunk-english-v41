@@ -2688,7 +2688,7 @@ else if(state.page==='settings'){
 
  <details class="settings-help settings-advanced" id="ejShortWhisperSettings"><summary>短語認識の試験設定</summary>
  <label><input type="checkbox" ${settings.shortWhisper?'checked':''} onchange="settings.shortWhisper=this.checked;saveSettings()"> 端末内AIの一語課題にWhisperを使う（試験）</label>
- <p class="tiny">「Really?」など一語の課題だけが対象です。初回はWi-Fi推奨。準備・処理に失敗した場合は通常の端末内AIを使います。</p></details>
+ <p class="tiny">無音対策版。 「Really?」など一語の課題だけが対象です。初回はWi-Fi推奨。準備・処理に失敗した場合は通常の端末内AIを使います。</p></details>
  <details class="settings-help settings-advanced" id="ejMicFastSettings"><summary>総合自動検証・診断</summary><label><input type="checkbox" ${settings.micFastStart?'checked':''} onchange="ejSetFastStart(this.checked)"> アプリ起動時にマイクを事前初期化</label><div id="ejMicPrimeResult" class="tiny" role="status">${esc(ejPrimeStatus)}</div><p class="tiny">発話不要。品質・AI音声・マイク取得解放を一括検査します。約90秒以上。画面を開いたまま実行してください。マイク検査は録音なし。</p><label class="tiny">検査完了音量 <b id="ejCompletionVolumeLabel">${Math.round(settings.completionVolume*100)}%</b><input aria-label="検査完了音量" type="range" min="0" max="100" step="5" value="${Math.round(settings.completionVolume*100)}" oninput="ejSetCompletionVolume(this.value)"></label><button type="button" class="btn blue full" id="ejAllStart" onclick="ejRunAllQuality()">総合自動検査</button><div id="ejAllResult" role="status" aria-live="polite">${ejAllHTML()}</div><button type="button" class="btn outline full" id="ejAllStop" onclick="ejCancelAll()" style="${ejAllRun||ejAsrRun||ejMicAuto?'':'display:none'}" ${ejAllRun||ejAsrRun||ejMicAuto?'':'hidden'}>検査を中止</button><div id="ejCombinedQualityResult" class="tiny">${ejCombinedQualityHTML()}</div><div id="ejAsrResult">${ejAsrHTML()}</div><div id="ejMicAutoResult">${ejMicAutoHTML()}</div>${ejManualHTML()}<button type="button" class="btn green full" id="ejAllSave" onclick="ejSaveMicReport()">確認結果・総合診断を一括保存（JSON）</button><details class="settings-help"><summary>詳細・開発者向け検査</summary><label class="tiny"><input type="checkbox" ${settings.startupCompare?'checked':''} onchange="settings.startupCompare=this.checked;saveSettings()"> 起動方式の自動比較（次回起動から）</label><p class="tiny">通常の起動ごとにA～Dを順番に検査。追加のマイク取得なし。現在：${esc(ejStartupTiming.mode||'B')}／比較記録 ${ejStartupHistory.length}件。OFFは従来B方式。</p><p class="tiny">起動時初期化は一時的にマイクを取得・解放します。録音・保存・送信なし。初期値OFF。</p><button type="button" class="btn outline full" id="ejManualPrime" onclick="ejPrimeMic()">マイクを事前初期化（任意）</button><button type="button" class="btn outline full" id="ejMicAutoStart" onclick="ejRunMicAutoTest()">マイク単独検査</button><button type="button" class="btn outline full" id="ejAsrStart" onclick="ejRunAsrSuite()">AI音声単独検査</button><button type="button" class="btn outline full" id="ejQualitySingleStart" onclick="runLocalQualitySelfTest()">品質単独検査</button><div id="localQualityResult" class="tiny">${ejQualityReportHTML()}</div><label class="tiny"><input type="checkbox" ${settings.totalCompletionNotify?'checked':''} onchange="settings.totalCompletionNotify=this.checked;saveSettings()"> 検査終了時に通知音（1.5秒）</label><button type="button" class="btn outline full" onclick="showSpeechDiagnostic()">音声認識の詳細・保守診断</button></details></details>
  </details>
 `: ''}
@@ -4864,14 +4864,17 @@ function ejEndpointStart(s){
  const c=s.vadContext;if(!c)return;
  try{
   const a=c.createAnalyser();a.fftSize=2048;const source=c.createMediaStreamSource(s.stream);s.vadSource=source;source.connect(a);
-  const buf=new Float32Array(a.fftSize),v={plan:s.endpointPlan,frames:0,firstVoice:null,lastVoice:0};
+  const buf=new Float32Array(a.fftSize),v={plan:s.endpointPlan,frames:0,firstVoice:null,lastVoice:0,samples:0,lastSampleAt:0};
   if(typeof a.getFloatTimeDomainData!=='function'){ejEndpointClose(s);return;}
+  s.vadObservation=v;
   s.vadTimer=setInterval(()=>{
    if(ejFileRecognitionSession!==s||s.cancelled||s.phase!=='recording'){ejEndpointClose(s);return;}
    if(c.state!=='running')return;
    try{a.getFloatTimeDomainData(buf);let sum=0,mean=0;for(const x of buf)mean+=x;mean/=buf.length;for(const x of buf)sum+=(x-mean)**2;
-    const now=performance.now();if(ejEndpointStep(v,now,Math.sqrt(sum/buf.length))){speechDiag('file-endpoint',s.kind,'silence-ms='+Math.round(now-v.lastVoice));ejFinishFileRecording();}
-   }catch(_){ejEndpointClose(s);speechDiag('file-vad-fallback',s.kind);}
+    const now=performance.now(),rms=Math.sqrt(sum/buf.length);
+    if(Number.isFinite(rms)){v.samples++;v.lastSampleAt=now;}
+    if(ejEndpointStep(v,now,rms)){speechDiag('file-endpoint',s.kind,'silence-ms='+Math.round(now-v.lastVoice));ejFinishFileRecording();}
+   }catch(_){s.vadObservation=null;ejEndpointClose(s);speechDiag('file-vad-fallback',s.kind);}
   },60);
  }catch(_){ejEndpointClose(s);speechDiag('file-vad-fallback',s.kind);}
 }
@@ -4960,6 +4963,18 @@ function ejFileFailure(s,message,code='error'){
  ejFileRecognitionSession=null;s.cancelled=true;if(s.recorder?.state==='recording')try{s.recorder.stop()}catch(_){}ejStopFileMedia(s);audioPhase='idle';restoreMicButtonIdle();
  speechDiag('file-error',s.kind,code);ejPersistSpeechSummary();state.recognitionError=message;setVoiceNote(message,true);ejShowAsrNotice(message,true);
 }
+function ejHandleRecordingLimit(s,now=performance.now()){
+ if(ejFileRecognitionSession!==s||s.phase!=='recording')return;
+ speechDiag('file-endpoint',s.kind,'max-duration');
+ const v=s.vadObservation;
+ // Only use a silent VAD decision when the analyser ran regularly through the limit.
+ const monitored=v&&v.samples>=Math.floor(s.endpointPlan.maxMs/120)&&now-v.lastSampleAt<=240;
+ if(monitored&&v.firstVoice===null){
+  ejFileFailure(s,'発話が確認できませんでした。マイクに向かってもう一度お試しください。','no-voice-at-limit');
+  return;
+ }
+ ejFinishFileRecording();
+}
 function ejFinishFileRecording(){
  const s=ejFileRecognitionSession;
  if(!s){temporaryVoiceNote('録音は停止しています。',false,2000);return;}
@@ -5007,7 +5022,7 @@ async function ejStartFileRecognition(kind){
    if(s.stopTimer)clearTimeout(s.stopTimer);
    s.endpointPlan=ejEndpointPlan(s.reference,settings.endpointSpeed);
    speechDiag('file-endpoint-plan',s.kind,'mode='+ejEndpointSpeed(settings.endpointSpeed)+',quiet-ms='+s.endpointPlan.quietMs+',max-ms='+s.endpointPlan.maxMs);
-   s.stopTimer=setTimeout(()=>{if(ejFileRecognitionSession===s){speechDiag('file-endpoint',s.kind,'max-duration');ejFinishFileRecording();}},s.endpointPlan.maxMs);
+   s.stopTimer=setTimeout(()=>ejHandleRecordingLimit(s),s.endpointPlan.maxMs);
    ejEndpointStart(s);
    setMicIndicator(true,kind);ejFileState('発話してください。','recording');ejReadyVibrate(s);
    speechDiag('file-recording',kind,s.mime+',ms='+Math.round(performance.now()-pressed));

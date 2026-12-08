@@ -221,3 +221,37 @@ test('一語Whisperの選択、無音と失敗時のフォールバック', asyn
     disabled: 'default', sentence: 'default', silent: '', fallback: 'default',
   });
 });
+
+test('録音上限時に発話がなければモデルへ送らず録音を解放', async ({ page }) => {
+  await open(page);
+  const result = await page.evaluate(() => {
+    const historySize = state.history.length;
+    function tryLimit(observation) {
+      let releases = 0;
+      const s = {
+        phase: 'recording', kind: 'chunk', endpointPlan: { maxMs: 10000 },
+        vadObservation: observation, recorder: { state: 'recording', stop() { this.state = 'inactive'; } },
+        stream: { getTracks: () => [{ stop() { releases++; } }] },
+      };
+      ejFileRecognitionSession = s;
+      ejHandleRecordingLimit(s, 10000);
+      const outcome = { cancelled: !!s.cancelled, phase: s.phase, releases };
+      if (ejFileRecognitionSession) ejCancelFileRecognition();
+      return outcome;
+    }
+    return {
+      silent: tryLimit({ samples: 150, lastSampleAt: 9950, firstVoice: null }),
+      voiced: tryLimit({ samples: 150, lastSampleAt: 9950, firstVoice: 1300 }),
+      unavailable: tryLimit(null),
+      stale: tryLimit({ samples: 150, lastSampleAt: 9000, firstVoice: null }),
+      historyUnchanged: historySize === state.history.length,
+    };
+  });
+  expect(result).toEqual({
+    silent: { cancelled: true, phase: 'recording', releases: 1 },
+    voiced: { cancelled: false, phase: 'stopping', releases: 0 },
+    unavailable: { cancelled: false, phase: 'stopping', releases: 0 },
+    stale: { cancelled: false, phase: 'stopping', releases: 0 },
+    historyUnchanged: true,
+  });
+});
