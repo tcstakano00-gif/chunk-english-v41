@@ -255,3 +255,21 @@ test('録音上限時に発話がなければモデルへ送らず録音を解�
     historyUnchanged: true,
   });
 });
+
+test('一語や語の一致なしでは間の連続性を百分率で表示しない', async ({ page }) => {
+  await open(page);
+  const outcomes = await page.evaluate(() => {
+    const speechQuality = { durationMs: 800, pauseCount: 0, pauseMs: 0, maxPauseMs: 0, continuity: 100 };
+    const mismatch = { target: 'Really?', heard: 'Riley', score: 0, speechQuality };
+    return {
+      mismatch: ejRadarMetrics(mismatch),
+      oneWord: ejRadarMetrics({ ...mismatch, heard: 'Really', score: 100 }),
+      phrase: ejRadarMetrics({ ...mismatch, target: 'Sounds good', heard: 'Sounds good', score: 100 }),
+      message: ejRadarHTML(mismatch).includes('認識した単語が課題と一致しませんでした。'),
+    };
+  });
+  expect(outcomes).toEqual({
+    mismatch: [0, 0, null, null, null], oneWord: [100, 100, 100, null, null],
+    phrase: [100, 100, 100, 100, null], message: true,
+  });
+});
