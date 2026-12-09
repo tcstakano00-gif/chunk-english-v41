@@ -2,9 +2,9 @@ const { test, expect } = require('@playwright/test');
 
 async function open(page) {
   await page.goto('/');
-  await page.waitForFunction(() => sessionStorage.getItem("v41_ej4204_sw_controller_reloaded") === "1");
+  await page.waitForFunction(() => sessionStorage.getItem("v41_ej4205_sw_controller_reloaded") === "1");
   await page.waitForFunction(() => typeof state !== "undefined" && Boolean(document.querySelector("#app")?.firstElementChild));
-  await expect(page.locator('meta[name=ej-release]')).toHaveAttribute('content', 'v4.2.4-beta');
+  await expect(page.locator('meta[name=ej-release]')).toHaveAttribute('content', 'v4.2.5-beta');
 }
 
 test('519例文・100チャンク・ワンポイント・既存の組み込み検査', async ({ page }) => {
@@ -51,7 +51,7 @@ test('オフライン起動と既存データの復元検証', async ({ page, co
     await context.setOffline(true);
     await page.reload();
   }
-  await expect(page.locator('meta[name=ej-release]')).toHaveAttribute('content', 'v4.2.4-beta');
+  await expect(page.locator('meta[name=ej-release]')).toHaveAttribute('content', 'v4.2.5-beta');
   expect(await page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
   expect(await page.evaluate(() => state.history[0]?.score)).toBe(100);
 });
@@ -192,3 +192,106 @@ for (const [width, height] of [[375, 667], [390, 740], [390, 844], [414, 896]]) 
     expect(await body.innerHTML()).toBe(pronunciationHelp);
   });
 }
+
+test('一語Whisperの選択、無音と失敗時のフォールバック', async ({ page }) => {
+  await open(page);
+  const outcomes = await page.evaluate(async () => {
+    const pcm = new Float32Array(8000).fill(0.04);
+    const settingsCase = { reference: 'Really?', shortWhisper: true, kind: 'chunk' };
+    let calls = 0;
+    const options = {
+      isCurrent: () => true,
+      loadWhisper: async () => {
+        calls++;
+        return async () => ({ text: 'Really' });
+      },
+      inferDefault: async () => ({ text: 'default' }),
+    };
+    const whisper = await ejInferStudyAudio(pcm, settingsCase, options);
+    const disabled = await ejInferStudyAudio(pcm, { ...settingsCase, shortWhisper: false }, options);
+    const sentence = await ejInferStudyAudio(pcm, { ...settingsCase, reference: 'Sounds good' }, options);
+    const silent = await ejInferStudyAudio(new Float32Array(8000), settingsCase, options);
+    const fallback = await ejInferStudyAudio(pcm, settingsCase, {
+      ...options, loadWhisper: async () => { throw Error('unavailable'); },
+    });
+    return { text: whisper.text, method: whisper.method, calls, disabled: disabled.text, sentence: sentence.text, silent: silent.text, fallback: fallback.text };
+  });
+  expect(outcomes).toEqual({
+    text: 'Really', method: 'on-device-whisper-tiny-en', calls: 1,
+    disabled: 'default', sentence: 'default', silent: '', fallback: 'default',
+  });
+});
+
+test('録音上限時に発話がなければモデルへ送らず録音を解放', async ({ page }) => {
+  await open(page);
+  const result = await page.evaluate(() => {
+    const historySize = state.history.length;
+    function tryLimit(observation) {
+      let releases = 0;
+      const s = {
+        phase: 'recording', kind: 'chunk', endpointPlan: { maxMs: 10000 },
+        vadObservation: observation, recorder: { state: 'recording', stop() { this.state = 'inactive'; } },
+        stream: { getTracks: () => [{ stop() { releases++; } }] },
+      };
+      ejFileRecognitionSession = s;
+      ejHandleRecordingLimit(s, 10000);
+      const outcome = { cancelled: !!s.cancelled, phase: s.phase, releases };
+      if (ejFileRecognitionSession) ejCancelFileRecognition();
+      return outcome;
+    }
+    return {
+      silent: tryLimit({ samples: 150, lastSampleAt: 9950, firstVoice: null }),
+      voiced: tryLimit({ samples: 150, lastSampleAt: 9950, firstVoice: 1300 }),
+      unavailable: tryLimit(null),
+      stale: tryLimit({ samples: 150, lastSampleAt: 9000, firstVoice: null }),
+      historyUnchanged: historySize === state.history.length,
+    };
+  });
+  expect(result).toEqual({
+    silent: { cancelled: true, phase: 'recording', releases: 1 },
+    voiced: { cancelled: false, phase: 'stopping', releases: 0 },
+    unavailable: { cancelled: false, phase: 'stopping', releases: 0 },
+    stale: { cancelled: false, phase: 'stopping', releases: 0 },
+    historyUnchanged: true,
+  });
+});
+
+test('一語や語の一致なしでは間の連続性を百分率で表示しない', async ({ page }) => {
+  await open(page);
+  const outcomes = await page.evaluate(() => {
+    const speechQuality = { durationMs: 800, pauseCount: 0, pauseMs: 0, maxPauseMs: 0, continuity: 100 };
+    const mismatch = { target: 'Really?', heard: 'Riley', score: 0, speechQuality };
+    return {
+      mismatch: ejRadarMetrics(mismatch),
+      oneWord: ejRadarMetrics({ ...mismatch, heard: 'Really', score: 100 }),
+      phrase: ejRadarMetrics({ ...mismatch, target: 'Sounds good', heard: 'Sounds good', score: 100 }),
+      message: ejRadarHTML(mismatch).includes('認識した単語が課題と一致しませんでした。'),
+    };
+  });
+  expect(outcomes).toEqual({
+    mismatch: [0, 0, null, null, null], oneWord: [100, 100, 100, null, null],
+    phrase: [100, 100, 100, 100, null], message: true,
+  });
+});
+
+test('同じPCMの比較は比較用の点数だけを記録し通常の採点を維持する', async ({ page }) => {
+  await open(page);
+  const outcome = await page.evaluate(async () => {
+    const pcm = new Float32Array(8000).fill(0.04);
+    const s = { reference: 'Really?', shortWhisper: true, shortCompare: true, kind: 'chunk' };
+    let sameAudio = false;
+    const result = await ejInferStudyAudio(pcm, s, {
+      isCurrent: () => true,
+      loadWhisper: async () => async () => ({ text: 'Riley' }),
+      inferDefault: async audio => {
+        sameAudio = audio === pcm;
+        return { text: 'Really' };
+      },
+    });
+    const log = speechDiagnostics.findLast(event => event.event === 'short-model-comparison');
+    return { sameAudio, gradedText: result.text, detail: log?.detail };
+  });
+  expect(outcome.sameAudio).toBe(true);
+  expect(outcome.gradedText).toBe('Riley');
+  expect(outcome.detail).toMatch(/^whisper=0,moonshine=100,status=ok,control-ms=\d+$/);
+});

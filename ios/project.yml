@@ -1,0 +1,23 @@
+name: EnglishJourney
+options:
+  bundleIdPrefix: com.englishjourney
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  EnglishJourney:
+    type: application
+    platform: iOS
+    sources:
+      - EnglishJourney
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        MARKETING_VERSION: "4.2.5"
+        CURRENT_PROJECT_VERSION: "1"
+    info:
+      path: Generated/Info.plist
+      properties:
+        CFBundleDisplayName: chunk英語学習
+        NSMicrophoneUsageDescription: あなたの英語発話を録音するためにマイクを使います。
+        NSSpeechRecognitionUsageDescription: 英語発話を端末内で文字に変換します。
+        UILaunchScreen: {}

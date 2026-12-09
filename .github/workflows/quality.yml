@@ -8,6 +8,40 @@ on:
 permissions:
   contents: read
 jobs:
+  native-ios:
+    if: ${{ github.event_name == 'pull_request' && startsWith(github.head_ref, 'quality/short-speech') }}
+    runs-on: macos-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build the unsigned iOS simulator app
+        run: |
+          command -v xcodegen || brew install xcodegen
+          cd ios
+          xcodegen generate
+          xcodebuild -project EnglishJourney.xcodeproj -scheme EnglishJourney -sdk iphonesimulator -configuration Debug -derivedDataPath "$RUNNER_TEMP/ej-ios" CODE_SIGNING_ALLOWED=NO -quiet build
+  short-speech:
+    if: ${{ github.event_name == 'pull_request' && startsWith(github.head_ref, 'quality/short-speech') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Compare short speech on Chromium
+        env:
+          EJ_RUN_SHORT_SPEECH: '1'
+        run: |
+          npm ci --prefix tests
+          cd tests
+          ./node_modules/.bin/playwright install --with-deps chromium
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get install -y ffmpeg
+          fi
+          python3 generate-fixtures.py
+          ./node_modules/.bin/playwright test short-speech --project=chromium
   published-archives:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -16,19 +50,24 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Build versioned archives from the published tag
+      - name: Build versioned archives from the published tag or candidate
         run: |
           release_tag="$(sed -n 's/.*name="ej-release" content="\(v[0-9.]*-beta\)".*/\1/p' index.html)"
-          if [ -z "$release_tag" ] || ! git show-ref --verify --quiet "refs/tags/$release_tag"; then
-            exit 0
+          test -n "$release_tag"
+          if git show-ref --verify --quiet "refs/tags/$release_tag"; then
+            git worktree add --detach "$RUNNER_TEMP/published-source" "refs/tags/$release_tag"
+            printf 'Published tag: %s\nVerification: %s\n' "$release_tag" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$release_tag" > "$RUNNER_TEMP/published-verification.txt"
+            python3 tests/package-release.py published-archives "$RUNNER_TEMP/published-verification.txt" "$RUNNER_TEMP/published-source"
+          else
+            python3 tests/static-check.py > "$RUNNER_TEMP/candidate-verification.txt"
+            if [ -f ios/export-content.py ]; then python3 ios/export-content.py --check; fi
+            printf 'Candidate %s. See the workflow for browser and iOS results.\n' "$release_tag" >> "$RUNNER_TEMP/candidate-verification.txt"
+            python3 tests/package-release.py published-archives "$RUNNER_TEMP/candidate-verification.txt"
           fi
-          git worktree add --detach "$RUNNER_TEMP/published-source" "refs/tags/$release_tag"
-          printf 'Published tag: %s\nVerification: %s\n' "$release_tag" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$release_tag" > "$RUNNER_TEMP/published-verification.txt"
-          python3 tests/package-release.py published-archives "$RUNNER_TEMP/published-verification.txt" "$RUNNER_TEMP/published-source"
           (cd published-archives && sha256sum -c SHA256SUMS.txt)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: english-journey-published-archives
+          name: english-journey-versioned-archives
           path: published-archives/
           if-no-files-found: ignore
   quality:
@@ -50,6 +89,7 @@ jobs:
           mkdir -p artifacts
           set -o pipefail
           python3 tests/static-check.py | tee artifacts/verification-results.txt
+          if [ -f ios/export-content.py ]; then python3 ios/export-content.py --check; fi
       - name: Run Chromium and WebKit regression tests
         run: |
           set -o pipefail

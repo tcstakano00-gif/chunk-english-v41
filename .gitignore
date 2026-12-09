@@ -3,3 +3,7 @@ tests/test-results/
 tests/playwright-report/
 artifacts/
 tests/generated-audio/
+
+# iOS project generated from ios/project.yml
+ios/EnglishJourney.xcodeproj/
+ios/Generated/
