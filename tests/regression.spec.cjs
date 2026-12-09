@@ -273,3 +273,25 @@ test('一語や語の一致なしでは間の連続性を百分率で表示し�
     phrase: [100, 100, 100, 100, null], message: true,
   });
 });
+
+test('同じPCMの比較は比較用の点数だけを記録し通常の採点を維持する', async ({ page }) => {
+  await open(page);
+  const outcome = await page.evaluate(async () => {
+    const pcm = new Float32Array(8000).fill(0.04);
+    const s = { reference: 'Really?', shortWhisper: true, shortCompare: true, kind: 'chunk' };
+    let sameAudio = false;
+    const result = await ejInferStudyAudio(pcm, s, {
+      isCurrent: () => true,
+      loadWhisper: async () => async () => ({ text: 'Riley' }),
+      inferDefault: async audio => {
+        sameAudio = audio === pcm;
+        return { text: 'Really' };
+      },
+    });
+    const log = speechDiagnostics.findLast(event => event.event === 'short-model-comparison');
+    return { sameAudio, gradedText: result.text, detail: log?.detail };
+  });
+  expect(outcome.sameAudio).toBe(true);
+  expect(outcome.gradedText).toBe('Riley');
+  expect(outcome.detail).toMatch(/^whisper=0,moonshine=100,status=ok,control-ms=\d+$/);
+});

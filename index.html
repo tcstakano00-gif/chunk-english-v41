@@ -1984,7 +1984,7 @@ const SAFE_AVATAR_DATA=/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]{1,6
 function cleanSettings(raw){
  const o={...DEFAULT_SETTINGS};if(!raw||typeof raw!=='object'||Array.isArray(raw))return o;
  o.endpointSpeed=ejEndpointSpeed(raw.endpointSpeed);
- for(const k of ['readyBeep','readyVibration','micFastStart','micAutoNotify','totalCompletionNotify','startupCompare','shortWhisper'])if(typeof raw[k]==='boolean')o[k]=raw[k];
+ for(const k of ['readyBeep','readyVibration','micFastStart','micAutoNotify','totalCompletionNotify','startupCompare','shortWhisper','shortCompare'])if(typeof raw[k]==='boolean')o[k]=raw[k];
  o.recognitionMode=['local','safari','record'].includes(raw.recognitionMode)?raw.recognitionMode:'local';
  o.recognitionEndpoint=ejSafeTranscribeEndpoint(raw.recognitionEndpoint)||'';
  for(const k of ['customCoach','customAi','customYou','licensedImage1','licensedImage2','licensedImage3'])o[k]=(typeof raw[k]==='string'&&SAFE_AVATAR_DATA.test(raw[k]))?raw[k]:'';
@@ -2688,7 +2688,8 @@ else if(state.page==='settings'){
 
  <details class="settings-help settings-advanced" id="ejShortWhisperSettings"><summary>短語認識の試験設定</summary>
  <label><input type="checkbox" ${settings.shortWhisper?'checked':''} onchange="settings.shortWhisper=this.checked;saveSettings()"> 端末内AIの一語課題にWhisperを使う（試験）</label>
- <p class="tiny">無音対策版・採点表示更新。 「Really?」など一語の課題だけが対象です。初回はWi-Fi推奨。準備・処理に失敗した場合は通常の端末内AIを使います。</p></details>
+ <label><input type="checkbox" ${settings.shortCompare?'checked':''} onchange="settings.shortCompare=this.checked;saveSettings()"> 同じ録音で2方式を比較（診断用）</label>
+ <p class="tiny">比較診断版。比較には上のWhisper設定も有効にします。 「Really?」など一語の課題だけが対象です。初回はWi-Fi推奨。準備・処理に失敗した場合は通常の端末内AIを使います。</p></details>
  <details class="settings-help settings-advanced" id="ejMicFastSettings"><summary>総合自動検証・診断</summary><label><input type="checkbox" ${settings.micFastStart?'checked':''} onchange="ejSetFastStart(this.checked)"> アプリ起動時にマイクを事前初期化</label><div id="ejMicPrimeResult" class="tiny" role="status">${esc(ejPrimeStatus)}</div><p class="tiny">発話不要。品質・AI音声・マイク取得解放を一括検査します。約90秒以上。画面を開いたまま実行してください。マイク検査は録音なし。</p><label class="tiny">検査完了音量 <b id="ejCompletionVolumeLabel">${Math.round(settings.completionVolume*100)}%</b><input aria-label="検査完了音量" type="range" min="0" max="100" step="5" value="${Math.round(settings.completionVolume*100)}" oninput="ejSetCompletionVolume(this.value)"></label><button type="button" class="btn blue full" id="ejAllStart" onclick="ejRunAllQuality()">総合自動検査</button><div id="ejAllResult" role="status" aria-live="polite">${ejAllHTML()}</div><button type="button" class="btn outline full" id="ejAllStop" onclick="ejCancelAll()" style="${ejAllRun||ejAsrRun||ejMicAuto?'':'display:none'}" ${ejAllRun||ejAsrRun||ejMicAuto?'':'hidden'}>検査を中止</button><div id="ejCombinedQualityResult" class="tiny">${ejCombinedQualityHTML()}</div><div id="ejAsrResult">${ejAsrHTML()}</div><div id="ejMicAutoResult">${ejMicAutoHTML()}</div>${ejManualHTML()}<button type="button" class="btn green full" id="ejAllSave" onclick="ejSaveMicReport()">確認結果・総合診断を一括保存（JSON）</button><details class="settings-help"><summary>詳細・開発者向け検査</summary><label class="tiny"><input type="checkbox" ${settings.startupCompare?'checked':''} onchange="settings.startupCompare=this.checked;saveSettings()"> 起動方式の自動比較（次回起動から）</label><p class="tiny">通常の起動ごとにA～Dを順番に検査。追加のマイク取得なし。現在：${esc(ejStartupTiming.mode||'B')}／比較記録 ${ejStartupHistory.length}件。OFFは従来B方式。</p><p class="tiny">起動時初期化は一時的にマイクを取得・解放します。録音・保存・送信なし。初期値OFF。</p><button type="button" class="btn outline full" id="ejManualPrime" onclick="ejPrimeMic()">マイクを事前初期化（任意）</button><button type="button" class="btn outline full" id="ejMicAutoStart" onclick="ejRunMicAutoTest()">マイク単独検査</button><button type="button" class="btn outline full" id="ejAsrStart" onclick="ejRunAsrSuite()">AI音声単独検査</button><button type="button" class="btn outline full" id="ejQualitySingleStart" onclick="runLocalQualitySelfTest()">品質単独検査</button><div id="localQualityResult" class="tiny">${ejQualityReportHTML()}</div><label class="tiny"><input type="checkbox" ${settings.totalCompletionNotify?'checked':''} onchange="settings.totalCompletionNotify=this.checked;saveSettings()"> 検査終了時に通知音（1.5秒）</label><button type="button" class="btn outline full" onclick="showSpeechDiagnostic()">音声認識の詳細・保守診断</button></details></details>
  </details>
 `: ''}
@@ -4131,7 +4132,19 @@ async function ejInferStudyAudio(pcm,s,{loadWhisper=ejLoadShortWhisper,inferDefa
    speechDiag('short-model-ready',s.kind,'ms='+Math.round(performance.now()-start));
    const result=await whisper(pcm);
    if(!isCurrent())return {text:'',levels};
-   return {text:String(result?.text||'').trim(),levels,method:'on-device-whisper-tiny-en'};
+   const text=String(result?.text||'').trim();
+   if(s.shortCompare){
+    const compareStart=performance.now();
+    const whisperScore=ejScoreWords(text).length?similarity(s.reference,text):null;
+    let controlScore=null,status='ok';
+    try{
+     const control=await inferDefault(pcm,s.kind,{isCurrent});
+     if(ejScoreWords(control.text).length)controlScore=similarity(s.reference,control.text);
+    }catch(_){status='error';}
+    if(!isCurrent())return {text:'',levels};
+    speechDiag('short-model-comparison',s.kind,'whisper='+whisperScore+',moonshine='+controlScore+',status='+status+',control-ms='+Math.round(performance.now()-compareStart));
+   }
+   return {text,levels,method:'on-device-whisper-tiny-en'};
   }catch(_){
    if(!isCurrent())return {text:'',levels};
    speechDiag('short-model-fallback',s.kind);
@@ -4998,7 +5011,7 @@ async function ejStartFileRecognition(kind){
  if(localMode&&(ejLocal.busy||ejLocal.batchRunning)){temporaryVoiceNote('AI診断が終了するまでお待ちください。',false,3500);return;}
  if(['example','conversation'].includes(state.page)&&activeStudyPopupKind!==kind)toggleStudyPopup(kind);
  ejCancelStudyPlayback();
- clearStatusTimer();ejHideAsrNotice();const s={kind,chunkId:state.id,reference:target(kind),endpoint,localMode,shortWhisper:settings.shortWhisper===true,chunks:[],stream:null,recorder:null,stopTimer:null,cancelled:false,phase:'preparing',mime:''};
+ clearStatusTimer();ejHideAsrNotice();const s={kind,chunkId:state.id,reference:target(kind),endpoint,localMode,shortWhisper:settings.shortWhisper===true,shortCompare:settings.shortCompare===true,chunks:[],stream:null,recorder:null,stopTimer:null,cancelled:false,phase:'preparing',mime:''};
  ejFileRecognitionSession=s;activeMicKind=kind;s.attempt=++ejFileAttempt;speechDiag('file-request',kind,'attempt='+s.attempt);speechDiag('file-target-key',kind,String(s.chunkId)+':'+kind+(kind==='chunk'?'':':'+(ejIntentCurrent()?'intent-'+ejIntentCurrent()[0]:String(exampleScene))+':'+String(state.variant)+':'+String(state.answer)));if(ejPrimeReleasedAt!==null)speechDiag('file-prime-gap',kind,'ms='+Math.max(0,Date.now()-ejPrimeReleasedAt));
  ejFileState('マイクを準備しています。','preparing');
  speechDiag('local-model-state',kind,localMode?(ejLocal.ready?'ready':ejLocal.loading?'loading':'not-ready'):'not-local');
