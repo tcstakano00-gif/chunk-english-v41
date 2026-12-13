@@ -136,8 +136,22 @@ test('Reallyの固定音声対照でWhisperの録音前後の余白を比較', a
         }
       }
     }
+    for (const voice of ['slt', 'rms', 'awb']) {
+      for (const [phrase, expected] of [['really', 'really'], ['riley', 'riley'], ['nearly', 'nearly']]) {
+        const response = await fetch(`./tests/generated-audio/short-${phrase}-${voice}-aac.wav`);
+        if (!response.ok) throw Error(`missing AAC fixture: ${phrase} / ${voice}`);
+        const pcm = await ejLocalTo16k(await response.arrayBuffer());
+        for (const [mode, audio] of [['aac', pcm], ['aac-trim-quiet', trimQuiet(pcm)]]) {
+          const start = performance.now();
+          const result = await whisper(audio);
+          const transcript = ejScoreWords(result?.text).join(' ');
+          results.push({ phrase, voice, mode, transcript, expected, score: similarity('Really', transcript),
+            ms: Math.round(performance.now() - start) });
+        }
+      }
+    }
     return results;
   });
-  expect(rows).toHaveLength(30);
+  expect(rows).toHaveLength(48);
   console.log('REALLY_SPEECH_JSON ' + JSON.stringify(rows));
 });
