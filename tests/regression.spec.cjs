@@ -295,3 +295,25 @@ test('同じPCMの比較は比較用の点数だけを記録し通常の採点�
   expect(outcome.gradedText).toBe('Riley');
   expect(outcome.detail).toMatch(/^whisper=0,moonshine=100,status=ok,control-ms=\d+$/);
 });
+
+test('保存済み音声の端末内比較は学習履歴を更新しない', async ({ page }) => {
+  await open(page);
+  const result = await page.evaluate(async () => {
+    state.page = 'settings';
+    render();
+    const input = document.querySelector('#ejShortWhisperSettings input[type=file]');
+    const pcm = new Float32Array(8000).fill(0.04);
+    Object.defineProperty(input, 'files', { value: [new File(['fixture'], 'test.wav')] });
+    ejLocalTo16k = async () => pcm;
+    ejLoadShortWhisper = async () => async input => ({ text: input === pcm ? 'Really' : '' });
+    ejLocalEnsure = async () => {};
+    ejLocalInferPcm = async input => ({ text: input === pcm ? 'Riley' : '' });
+    const count = state.history.length;
+    await ejCompareShortAudioFile(input);
+    return { text: document.querySelector('#shortAudioFileResult').textContent, unchanged: count === state.history.length };
+  });
+  expect(result).toEqual({
+    text: 'Whisper：Really（英文一致度 100%） ／ Moonshine：Riley（英文一致度 0%）',
+    unchanged: true,
+  });
+});
