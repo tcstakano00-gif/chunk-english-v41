@@ -141,17 +141,28 @@ test('Reallyの固定音声対照でWhisperの録音前後の余白を比較', a
         const response = await fetch(`./tests/generated-audio/short-${phrase}-${voice}-aac.wav`);
         if (!response.ok) throw Error(`missing AAC fixture: ${phrase} / ${voice}`);
         const pcm = await ejLocalTo16k(await response.arrayBuffer());
-        for (const [mode, audio] of [['aac', pcm], ['aac-trim-quiet', trimQuiet(pcm)]]) {
+        // Match the Voice Memos sample RMS without using the private recording.
+        const setRms = (input, db) => {
+          const gain = Math.pow(10, (db - ejLocalLevel(input).rmsDb) / 20);
+          return Float32Array.from(input, sample => sample * gain);
+        };
+        const quiet = setRms(pcm, -41.7);
+        const corrected = setRms(quiet, -28.5);
+        for (const [mode, audio] of [
+          ['aac', pcm], ['aac-trim-quiet', trimQuiet(pcm)],
+          ['aac-quiet', quiet], ['aac-quiet-gain', corrected],
+        ]) {
           const start = performance.now();
           const result = await whisper(audio);
           const transcript = ejScoreWords(result?.text).join(' ');
-          results.push({ phrase, voice, mode, transcript, expected, score: similarity('Really', transcript),
+          results.push({ phrase, voice, mode, transcript, expected, score: similarity('Really', transcript), rms: ejLocalLevel(audio).rmsDb,
             ms: Math.round(performance.now() - start) });
         }
       }
     }
     return results;
   });
-  expect(rows).toHaveLength(48);
+  expect(rows).toHaveLength(66);
+  expect(rows.filter(row => row.mode === 'aac-quiet').every(row => Math.abs(row.rms + 41.7) <= 0.1)).toBe(true);
   console.log('REALLY_SPEECH_JSON ' + JSON.stringify(rows));
 });
