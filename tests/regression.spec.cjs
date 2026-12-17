@@ -302,18 +302,24 @@ test('保存済み音声の端末内比較は学習履歴を更新しない', as
     state.page = 'settings';
     render();
     const input = document.querySelector('#ejShortWhisperSettings input[type=file]');
-    const pcm = new Float32Array(8000).fill(0.04);
+    const pcm = new Float32Array(48000);
+    pcm.fill(0.04, 16000, 24000);
+    const lengths = [];
     Object.defineProperty(input, 'files', { value: [new File(['fixture'], 'test.wav')] });
     ejLocalTo16k = async () => pcm;
-    ejLoadShortWhisper = async () => async input => ({ text: input === pcm ? 'Really' : '' });
+    ejLoadShortWhisper = async () => async audio => {
+      lengths.push(audio.length);
+      return { text: audio === pcm ? 'Really' : 'Yuri' };
+    };
     ejLocalEnsure = async () => {};
     ejLocalInferPcm = async input => ({ text: input === pcm ? 'Riley' : '' });
     const count = state.history.length;
     await ejCompareShortAudioFile(input);
-    return { text: document.querySelector('#shortAudioFileResult').textContent, unchanged: count === state.history.length };
+    return { lengths, text: document.querySelector('#shortAudioFileResult').textContent, unchanged: count === state.history.length };
   });
   expect(result).toEqual({
-    text: 'Whisper：Really（英文一致度 100%） ／ Moonshine：Riley（英文一致度 0%）',
+    lengths: [48000, 11840, 48000],
+    text: 'Whisper（元の音声）：Really（英文一致度 100%） ／ Whisper（余白短縮）：Yuri（英文一致度 0%） ／ Whisper（音量補正）：Yuri（英文一致度 0%） ／ Moonshine：Riley（英文一致度 0%）',
     unchanged: true,
   });
 });
