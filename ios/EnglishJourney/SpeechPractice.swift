@@ -27,9 +27,7 @@ final class SpeechPractice: ObservableObject {
         let microphoneAllowed = await AVAudioApplication.requestRecordPermission()
         guard session == token else { return }
         guard microphoneAllowed else { finish("マイクの許可が必要です。"); return }
-        let speechAllowed = await withCheckedContinuation { continuation in
-            SFSpeechRecognizer.requestAuthorization { continuation.resume(returning: $0) }
-        }
+        let speechAllowed = await speechAuthorization()
         guard session == token else { return }
         guard speechAllowed == .authorized else { finish("音声認識の許可が必要です。"); return }
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(token.uuidString + ".caf")
@@ -68,6 +66,61 @@ final class SpeechPractice: ObservableObject {
         watchdog?.cancel()
         try? AVAudioSession.sharedInstance().setActive(false)
         guard peakAverage >= -65 else { finish("発話が確認できませんでした。"); return }
+        recognize(url)
+    }
+
+    func compareSavedAudio(_ source: URL) async {
+        guard phase == .idle else { return }
+        let token = UUID()
+        session = token
+        phase = .preparing
+        transcript = nil
+        message = ""
+
+        let speechAllowed = await speechAuthorization()
+        guard session == token else { return }
+        guard speechAllowed == .authorized else {
+            finish("音声認識の許可が必要です。")
+            return
+        }
+
+        let hasAccess = source.startAccessingSecurityScopedResource()
+        defer { if hasAccess { source.stopAccessingSecurityScopedResource() } }
+        let extensionName = source.pathExtension.lowercased()
+        guard ["m4a", "wav", "caf"].contains(extensionName) else {
+            finish("m4a、WAV、CAFの音声を選んでください。")
+            return
+        }
+        let copy = FileManager.default.temporaryDirectory
+            .appendingPathComponent(token.uuidString)
+            .appendingPathExtension(extensionName)
+        recordingURL = copy
+        do {
+            let size = try source.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
+            guard size > 0, size <= 2 * 1024 * 1024 else {
+                finish("2 MB以下の音声を選んでください。")
+                return
+            }
+            try FileManager.default.copyItem(at: source, to: copy)
+            let audio = try AVAudioFile(forReading: copy)
+            let duration = Double(audio.length) / audio.processingFormat.sampleRate
+            guard duration > 0, duration <= 12 else {
+                finish("12秒以内の音声を選んでください。")
+                return
+            }
+            recognize(copy)
+        } catch {
+            finish("音声ファイルを読み込めませんでした。")
+        }
+    }
+
+    private func speechAuthorization() async -> SFSpeechRecognizerAuthorizationStatus {
+        await withCheckedContinuation { continuation in
+            SFSpeechRecognizer.requestAuthorization { continuation.resume(returning: $0) }
+        }
+    }
+
+    private func recognize(_ url: URL) {
         guard let recognizer = SFSpeechRecognizer(locale: Locale(identifier: "en-US")),
               recognizer.isAvailable, recognizer.supportsOnDeviceRecognition else {
             finish("この端末では端末内英語認識を利用できません。")

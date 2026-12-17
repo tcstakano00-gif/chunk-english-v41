@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 @main
 struct EnglishJourneyApp: App {
@@ -19,6 +20,8 @@ struct PracticeView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var selected = 1
     @State private var recordedTarget = ""
+    @State private var showAudioPicker = false
+    @State private var selectionError = ""
     private var current: LearningContent.Chunk? { content.chunks.first { $0.id == selected } }
 
     var body: some View {
@@ -48,6 +51,11 @@ struct PracticeView: View {
                 if practice.phase != .idle { Button("中断") { practice.cancel() } }
                 if !practice.message.isEmpty { Text(practice.message) }
             }
+            Section("保存済み音声の比較") {
+                Button("Really? のボイスメモを選ぶ") { showAudioPicker = true }
+                    .disabled(practice.phase != .idle)
+                if !selectionError.isEmpty { Text(selectionError) }
+            }
             if let heard = practice.transcript, !content.words(heard).isEmpty {
                 Section("認識結果") {
                     Text(recordedTarget)
@@ -55,6 +63,16 @@ struct PracticeView: View {
                     Text("英文一致度 \(content.score(target: recordedTarget, heard: heard)) / 100")
                     Text("英文一致度は発音の正誤を判定しません。").font(.footnote)
                 }
+            }
+        }
+        .fileImporter(isPresented: $showAudioPicker, allowedContentTypes: [.audio]) { result in
+            switch result {
+            case .success(let url):
+                selectionError = ""
+                recordedTarget = "Really?"
+                Task { await practice.compareSavedAudio(url) }
+            case .failure:
+                selectionError = "音声ファイルを開けませんでした。"
             }
         }
         .onChange(of: scenePhase) { _, phase in
