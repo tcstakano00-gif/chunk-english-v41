@@ -4155,19 +4155,24 @@ async function ejCompareShortAudioFile(input){
   if(!pcm.length||pcm.length>16000*12)throw Error('duration');
   if(ejLocalLevel(pcm).rmsDb<-65){output.textContent='発話が確認できませんでした。';return;}
   output.textContent='WhisperとMoonshineを比較しています。初回はモデルを準備します。';
-  const results=[],trimmed=ejShortFileTrim(pcm);
-  const whisper=async audio=>{const pipe=await ejLoadShortWhisper();return current()?pipe(audio):null;};
-  for(const [name,run] of [
-   ['Whisper（元の音声）',()=>whisper(pcm)],
-   ['Whisper（余白短縮）',()=>whisper(trimmed)],
-   ['Whisper（音量補正）',()=>whisper(ejShortFileBoost(pcm))],
-   ['Moonshine',async()=>{await ejLocalEnsure();return current()?ejLocalInferPcm(pcm,'short-file',{isCurrent:current}):null;}]
+  const results=[];
+  const inputs=[
+   ['元の音声',pcm],
+   ['余白短縮',ejShortFileTrim(pcm)],
+   ['音量補正',ejShortFileBoost(pcm)]
+  ];
+  for(const [model,run] of [
+   ['Whisper',async audio=>{const pipe=await ejLoadShortWhisper();return current()?pipe(audio):null;}],
+   ['Moonshine',audio=>ejLocalRunRecover(audio,'short-file',current)]
   ]){
-   if(!current())return;
-   try{
-    const result=await run(),text=String(result?.text||'').trim();
-    results.push(name+'：'+(ejScoreWords(text).length?text+'（英文一致度 '+similarity('Really?',text)+'%）':'文字起こしなし'));
-   }catch(_){results.push(name+'：処理できませんでした');}
+   for(const [condition,audio] of inputs){
+    if(!current())return;
+    const name=model+'（'+condition+'）';
+    try{
+     const result=await run(audio),text=String(result?.text||'').trim();
+     results.push(name+'：'+(ejScoreWords(text).length?text+'（英文一致度 '+similarity('Really?',text)+'%）':'文字起こしなし'));
+    }catch(_){results.push(name+'：処理できませんでした');}
+   }
   }
   if(current())output.textContent=results.join(' ／ ');
  }catch(_){output.textContent='読み込めませんでした。12秒以内のm4aまたはWAVを選んでください。';}
