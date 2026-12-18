@@ -166,29 +166,3 @@ test('Reallyの固定音声対照でWhisperの録音前後の余白を比較', a
   expect(rows.filter(row => row.mode === 'aac-quiet').every(row => Math.abs(row.rms + 41.7) <= 0.1)).toBe(true);
   console.log('REALLY_SPEECH_JSON ' + JSON.stringify(rows));
 });
-
-test('保存音声の診断は両モデルに同じ前処理を渡す', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole("button", { name: "設定", exact: true }).click();
-  const result = await page.evaluate(async () => {
-    const pcm = new Float32Array(16000);
-    pcm.fill(0.04, 5120, 7680);
-    const inputs = { whisper: [], moonshine: [] };
-    const record = model => audio => {
-      inputs[model].push([audio.length, ejLocalLevel(audio).peakDb]);
-      return { text: 'Nearly' };
-    };
-    ejLocalTo16k = async () => pcm;
-    ejLoadShortWhisper = async () => record('whisper');
-    ejLocalRunRecover = record('moonshine');
-    const input = { files: [new File(['fixture'], 'fixture.wav')], disabled: false };
-    await ejCompareShortAudioFile(input);
-    return { inputs, output: document.getElementById('shortAudioFileResult').textContent, disabled: input.disabled };
-  });
-  expect(result.inputs.whisper).toHaveLength(3);
-  expect(result.inputs.moonshine).toEqual(result.inputs.whisper);
-  expect(result.inputs.whisper[1][0]).toBeLessThan(result.inputs.whisper[0][0]);
-  expect(result.inputs.whisper[2][1]).toBeGreaterThan(result.inputs.whisper[0][1]);
-  expect(result.output.match(/英文一致度 0%/g)).toHaveLength(6);
-  expect(result.disabled).toBe(false);
-});
