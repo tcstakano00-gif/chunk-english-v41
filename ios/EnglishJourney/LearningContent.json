@@ -1,0 +1,3970 @@
+{
+  "chunks": [
+    {
+      "en": "Sounds good.",
+      "example": "Sounds good to me.",
+      "exampleJa": "私はそれでいいと思います。",
+      "id": 1,
+      "ja": "いいですね"
+    },
+    {
+      "en": "That’s great.",
+      "example": "That’s great news.",
+      "exampleJa": "それはいい知らせですね。",
+      "id": 2,
+      "ja": "それはいいですね"
+    },
+    {
+      "en": "I see.",
+      "example": "I see what you mean.",
+      "exampleJa": "おっしゃる意味がわかります。",
+      "id": 3,
+      "ja": "なるほど"
+    },
+    {
+      "en": "I got it.",
+      "example": "OK, I got it.",
+      "exampleJa": "はい、わかりました。",
+      "id": 4,
+      "ja": "わかりました"
+    },
+    {
+      "en": "No problem.",
+      "example": "No problem at all.",
+      "exampleJa": "まったく問題ありません。",
+      "id": 5,
+      "ja": "問題ありません"
+    },
+    {
+      "en": "Of course.",
+      "example": "Of course you can.",
+      "exampleJa": "もちろん、できますよ。",
+      "id": 6,
+      "ja": "もちろんです"
+    },
+    {
+      "en": "Not yet.",
+      "example": "Not yet, sorry.",
+      "exampleJa": "すみません、まだです。",
+      "id": 7,
+      "ja": "まだです"
+    },
+    {
+      "en": "Not really.",
+      "example": "Not really, no.",
+      "exampleJa": "いいえ、それほどでもありません。",
+      "id": 8,
+      "ja": "そうでもありません"
+    },
+    {
+      "en": "Exactly.",
+      "example": "Exactly right.",
+      "exampleJa": "まさにそのとおりです。",
+      "id": 9,
+      "ja": "そのとおりです"
+    },
+    {
+      "en": "That’s right.",
+      "example": "Yes, that’s right.",
+      "exampleJa": "はい、そのとおりです。",
+      "id": 10,
+      "ja": "そうです"
+    },
+    {
+      "en": "I’m good.",
+      "example": "I’m good, thanks.",
+      "exampleJa": "元気です、ありがとう。",
+      "id": 11,
+      "ja": "大丈夫です／元気です"
+    },
+    {
+      "en": "I’m fine.",
+      "example": "I’m fine today.",
+      "exampleJa": "今日は元気です。",
+      "id": 12,
+      "ja": "元気です"
+    },
+    {
+      "en": "I’m tired.",
+      "example": "I’m tired today.",
+      "exampleJa": "今日は疲れています。",
+      "id": 13,
+      "ja": "疲れています"
+    },
+    {
+      "en": "I’m hungry.",
+      "example": "I’m hungry now.",
+      "exampleJa": "今、お腹がすいています。",
+      "id": 14,
+      "ja": "お腹がすきました"
+    },
+    {
+      "en": "I’m thirsty.",
+      "example": "I’m thirsty.",
+      "exampleJa": "喉が渇きました。",
+      "id": 15,
+      "ja": "喉が渇きました"
+    },
+    {
+      "en": "I’m ready.",
+      "example": "I’m ready to go.",
+      "exampleJa": "出かける準備ができました。",
+      "id": 16,
+      "ja": "準備できました"
+    },
+    {
+      "en": "I’m busy.",
+      "example": "I’m busy right now.",
+      "exampleJa": "今は忙しいです。",
+      "id": 17,
+      "ja": "忙しいです"
+    },
+    {
+      "en": "I’m free.",
+      "example": "I’m free tomorrow.",
+      "exampleJa": "明日は時間があります。",
+      "id": 18,
+      "ja": "時間があります"
+    },
+    {
+      "en": "I’m worried.",
+      "example": "I’m worried about it.",
+      "exampleJa": "それが心配です。",
+      "id": 19,
+      "ja": "心配です"
+    },
+    {
+      "en": "I feel better.",
+      "example": "I feel better now.",
+      "exampleJa": "今は気分がよくなりました。",
+      "id": 20,
+      "ja": "気分がよくなりました"
+    },
+    {
+      "en": "How are you?",
+      "example": "How are you today?",
+      "exampleJa": "今日はお元気ですか。",
+      "id": 21,
+      "ja": "お元気ですか"
+    },
+    {
+      "en": "How about you?",
+      "example": "I’m fine. How about you?",
+      "exampleJa": "私は元気です。あなたは？",
+      "id": 22,
+      "ja": "あなたはどうですか"
+    },
+    {
+      "en": "What’s this?",
+      "example": "What’s this called?",
+      "exampleJa": "これは何と呼びますか。",
+      "id": 23,
+      "ja": "これは何ですか"
+    },
+    {
+      "en": "What do you mean?",
+      "example": "What do you mean by that?",
+      "exampleJa": "それはどういう意味ですか。",
+      "id": 24,
+      "ja": "どういう意味ですか"
+    },
+    {
+      "en": "Are you sure?",
+      "example": "Are you sure about that?",
+      "exampleJa": "それについて確かですか。",
+      "id": 25,
+      "ja": "本当ですか／確かですか"
+    },
+    {
+      "en": "Really?",
+      "example": "Really? That’s great.",
+      "exampleJa": "本当ですか。それはすごいですね。",
+      "id": 26,
+      "ja": "本当ですか"
+    },
+    {
+      "en": "Why not?",
+      "example": "Why not try it?",
+      "exampleJa": "それを試してみませんか。",
+      "id": 27,
+      "ja": "どうしてだめですか／いいですね"
+    },
+    {
+      "en": "What happened?",
+      "example": "What happened yesterday?",
+      "exampleJa": "昨日、何があったのですか。",
+      "id": 28,
+      "ja": "何がありましたか"
+    },
+    {
+      "en": "Where is it?",
+      "example": "Where is it now?",
+      "exampleJa": "それは今どこにありますか。",
+      "id": 29,
+      "ja": "それはどこですか"
+    },
+    {
+      "en": "How much is it?",
+      "example": "How much is it?",
+      "exampleJa": "それはいくらですか。",
+      "id": 30,
+      "ja": "いくらですか"
+    },
+    {
+      "en": "I don’t know.",
+      "example": "I don’t know yet.",
+      "exampleJa": "まだわかりません。",
+      "id": 31,
+      "ja": "わかりません"
+    },
+    {
+      "en": "I’m not sure.",
+      "example": "I’m not sure about that.",
+      "exampleJa": "それについてはよくわかりません。",
+      "id": 32,
+      "ja": "確信がありません"
+    },
+    {
+      "en": "No idea.",
+      "example": "I have no idea.",
+      "exampleJa": "まったく見当がつきません。",
+      "id": 33,
+      "ja": "全くわかりません"
+    },
+    {
+      "en": "Let me see.",
+      "example": "Let me see the menu.",
+      "exampleJa": "メニューを見せてください。",
+      "id": 34,
+      "ja": "ええと／確認します"
+    },
+    {
+      "en": "Let me check.",
+      "example": "Let me check my schedule.",
+      "exampleJa": "予定を確認させてください。",
+      "id": 35,
+      "ja": "確認させてください"
+    },
+    {
+      "en": "One more time.",
+      "example": "One more time, please.",
+      "exampleJa": "もう一度お願いします。",
+      "id": 36,
+      "ja": "もう一度お願いします"
+    },
+    {
+      "en": "Say that again.",
+      "example": "Could you say that again?",
+      "exampleJa": "もう一度言っていただけますか。",
+      "id": 37,
+      "ja": "もう一度言ってください"
+    },
+    {
+      "en": "Slow down, please.",
+      "example": "Slow down, please.",
+      "exampleJa": "ゆっくり話してください。",
+      "id": 38,
+      "ja": "ゆっくり話してください"
+    },
+    {
+      "en": "I understand.",
+      "example": "I understand now.",
+      "exampleJa": "今、理解できました。",
+      "id": 39,
+      "ja": "理解しました"
+    },
+    {
+      "en": "That makes sense.",
+      "example": "That makes sense to me.",
+      "exampleJa": "私には納得できます。",
+      "id": 40,
+      "ja": "なるほど、納得です"
+    },
+    {
+      "en": "Can you help me?",
+      "example": "Can you help me with this?",
+      "exampleJa": "これを手伝ってもらえますか。",
+      "id": 41,
+      "ja": "手伝ってもらえますか"
+    },
+    {
+      "en": "Could you please ～?",
+      "example": "Could you please wait?",
+      "exampleJa": "少し待っていただけますか。",
+      "id": 42,
+      "ja": "～していただけますか"
+    },
+    {
+      "en": "Please wait.",
+      "example": "Please wait here.",
+      "exampleJa": "ここでお待ちください。",
+      "id": 43,
+      "ja": "お待ちください"
+    },
+    {
+      "en": "Just a moment.",
+      "example": "Just a moment, please.",
+      "exampleJa": "少々お待ちください。",
+      "id": 44,
+      "ja": "少々お待ちください"
+    },
+    {
+      "en": "Let me know.",
+      "example": "Let me know tomorrow.",
+      "exampleJa": "明日知らせてください。",
+      "id": 45,
+      "ja": "知らせてください"
+    },
+    {
+      "en": "Give me a second.",
+      "example": "Give me a second, please.",
+      "exampleJa": "少しだけ待ってください。",
+      "id": 46,
+      "ja": "ちょっと待ってください"
+    },
+    {
+      "en": "Can I ask you ～?",
+      "example": "Can I ask you something?",
+      "exampleJa": "ひとつ聞いてもいいですか。",
+      "id": 47,
+      "ja": "～を尋ねてもいいですか"
+    },
+    {
+      "en": "Do me a favor.",
+      "example": "Can you do me a favor?",
+      "exampleJa": "お願いを聞いてもらえますか。",
+      "id": 48,
+      "ja": "お願いを聞いてください"
+    },
+    {
+      "en": "Please go ahead.",
+      "example": "Please go ahead.",
+      "exampleJa": "どうぞお先に。",
+      "id": 49,
+      "ja": "どうぞお先に"
+    },
+    {
+      "en": "Take your time.",
+      "example": "Take your time.",
+      "exampleJa": "ゆっくりで大丈夫ですよ。",
+      "id": 50,
+      "ja": "ゆっくりで大丈夫です"
+    },
+    {
+      "en": "I’d like to ～.",
+      "example": "I’d like to go home.",
+      "exampleJa": "家に帰りたいです。",
+      "id": 51,
+      "ja": "～したいです"
+    },
+    {
+      "en": "I want to ～.",
+      "example": "I want to learn English.",
+      "exampleJa": "英語を学びたいです。",
+      "id": 52,
+      "ja": "～したいです"
+    },
+    {
+      "en": "I need to ～.",
+      "example": "I need to leave now.",
+      "exampleJa": "もう出発しなければなりません。",
+      "id": 53,
+      "ja": "～する必要があります"
+    },
+    {
+      "en": "I have to ～.",
+      "example": "I have to work today.",
+      "exampleJa": "今日は仕事をしなければなりません。",
+      "id": 54,
+      "ja": "～しなければなりません"
+    },
+    {
+      "en": "I’m going to ～.",
+      "example": "I’m going to call him.",
+      "exampleJa": "彼に電話するつもりです。",
+      "id": 55,
+      "ja": "～するつもりです"
+    },
+    {
+      "en": "I plan to ～.",
+      "example": "I plan to visit Kyoto.",
+      "exampleJa": "京都を訪れる予定です。",
+      "id": 56,
+      "ja": "～する予定です"
+    },
+    {
+      "en": "I hope so.",
+      "example": "I hope so, too.",
+      "exampleJa": "私もそうだといいと思います。",
+      "id": 57,
+      "ja": "そうだといいですね"
+    },
+    {
+      "en": "Maybe later.",
+      "example": "Maybe later, thanks.",
+      "exampleJa": "また後でお願いします、ありがとう。",
+      "id": 58,
+      "ja": "また後で／後にします"
+    },
+    {
+      "en": "Not today.",
+      "example": "Not today, thanks.",
+      "exampleJa": "今日は結構です、ありがとう。",
+      "id": 59,
+      "ja": "今日はやめておきます"
+    },
+    {
+      "en": "I’ll try.",
+      "example": "OK, I’ll try.",
+      "exampleJa": "はい、やってみます。",
+      "id": 60,
+      "ja": "やってみます"
+    },
+    {
+      "en": "Let’s go.",
+      "example": "Let’s go now.",
+      "exampleJa": "さあ、行きましょう。",
+      "id": 61,
+      "ja": "行きましょう"
+    },
+    {
+      "en": "Let’s try.",
+      "example": "Let’s try again.",
+      "exampleJa": "もう一度やってみましょう。",
+      "id": 62,
+      "ja": "試してみましょう"
+    },
+    {
+      "en": "How about ～?",
+      "example": "How about coffee?",
+      "exampleJa": "コーヒーはいかがですか。",
+      "id": 63,
+      "ja": "～はどうですか"
+    },
+    {
+      "en": "Would you like ～?",
+      "example": "Would you like some tea?",
+      "exampleJa": "紅茶はいかがですか。",
+      "id": 64,
+      "ja": "～はいかがですか"
+    },
+    {
+      "en": "Do you want to ～?",
+      "example": "Do you want to join us?",
+      "exampleJa": "私たちと一緒に参加しませんか。",
+      "id": 65,
+      "ja": "～したいですか"
+    },
+    {
+      "en": "Why don’t we ～?",
+      "example": "Why don’t we take a break?",
+      "exampleJa": "休憩しませんか。",
+      "id": 66,
+      "ja": "～しませんか"
+    },
+    {
+      "en": "Sounds like a plan.",
+      "example": "Sounds like a plan.",
+      "exampleJa": "それでいきましょう。",
+      "id": 67,
+      "ja": "それでいきましょう"
+    },
+    {
+      "en": "That works for me.",
+      "example": "Friday works for me.",
+      "exampleJa": "金曜日なら都合がいいです。",
+      "id": 68,
+      "ja": "それで都合がいいです"
+    },
+    {
+      "en": "Either is fine.",
+      "example": "Either is fine with me.",
+      "exampleJa": "私はどちらでも大丈夫です。",
+      "id": 69,
+      "ja": "どちらでもいいです"
+    },
+    {
+      "en": "It’s up to you.",
+      "example": "It’s up to you.",
+      "exampleJa": "あなたにお任せします。",
+      "id": 70,
+      "ja": "お任せします"
+    },
+    {
+      "en": "I’m on my way.",
+      "example": "I’m on my way home.",
+      "exampleJa": "家に向かっているところです。",
+      "id": 71,
+      "ja": "向かっているところです"
+    },
+    {
+      "en": "I’m back.",
+      "example": "Hi, I’m back.",
+      "exampleJa": "やあ、戻りました。",
+      "id": 72,
+      "ja": "戻りました"
+    },
+    {
+      "en": "I’m leaving.",
+      "example": "I’m leaving now.",
+      "exampleJa": "今から出かけます。",
+      "id": 73,
+      "ja": "出かけます"
+    },
+    {
+      "en": "I’m almost done.",
+      "example": "I’m almost done with work.",
+      "exampleJa": "仕事がもうすぐ終わります。",
+      "id": 74,
+      "ja": "もうすぐ終わります"
+    },
+    {
+      "en": "I’m looking for ～.",
+      "example": "I’m looking for my keys.",
+      "exampleJa": "鍵を探しています。",
+      "id": 75,
+      "ja": "～を探しています"
+    },
+    {
+      "en": "I’m waiting for ～.",
+      "example": "I’m waiting for a taxi.",
+      "exampleJa": "タクシーを待っています。",
+      "id": 76,
+      "ja": "～を待っています"
+    },
+    {
+      "en": "I’m working on ～.",
+      "example": "I’m working on a project.",
+      "exampleJa": "プロジェクトに取り組んでいます。",
+      "id": 77,
+      "ja": "～に取り組んでいます"
+    },
+    {
+      "en": "I just finished.",
+      "example": "I just finished lunch.",
+      "exampleJa": "たった今、昼食を終えました。",
+      "id": 78,
+      "ja": "たった今終わりました"
+    },
+    {
+      "en": "I forgot.",
+      "example": "Sorry, I forgot.",
+      "exampleJa": "すみません、忘れました。",
+      "id": 79,
+      "ja": "忘れました"
+    },
+    {
+      "en": "I remember.",
+      "example": "I remember that day.",
+      "exampleJa": "その日を覚えています。",
+      "id": 80,
+      "ja": "覚えています"
+    },
+    {
+      "en": "By the way, ～",
+      "example": "By the way, are you free?",
+      "exampleJa": "ところで、時間はありますか。",
+      "id": 81,
+      "ja": "ところで、～"
+    },
+    {
+      "en": "Actually, ～",
+      "example": "Actually, I’m busy.",
+      "exampleJa": "実は、忙しいんです。",
+      "id": 82,
+      "ja": "実は、～"
+    },
+    {
+      "en": "For example, ～",
+      "example": "For example, this one.",
+      "exampleJa": "例えば、これです。",
+      "id": 83,
+      "ja": "例えば、～"
+    },
+    {
+      "en": "I think so.",
+      "example": "Yes, I think so.",
+      "exampleJa": "はい、そう思います。",
+      "id": 84,
+      "ja": "そう思います"
+    },
+    {
+      "en": "I don’t think so.",
+      "example": "Sorry, I don’t think so.",
+      "exampleJa": "すみません、そうは思いません。",
+      "id": 85,
+      "ja": "そうは思いません"
+    },
+    {
+      "en": "It depends.",
+      "example": "It depends on the weather.",
+      "exampleJa": "天気によります。",
+      "id": 86,
+      "ja": "場合によります"
+    },
+    {
+      "en": "As usual.",
+      "example": "I’m busy as usual.",
+      "exampleJa": "いつもどおり忙しいです。",
+      "id": 87,
+      "ja": "いつもどおり"
+    },
+    {
+      "en": "So far, so good.",
+      "example": "So far, so good.",
+      "exampleJa": "今のところ順調です。",
+      "id": 88,
+      "ja": "今のところ順調です"
+    },
+    {
+      "en": "Anyway, ～",
+      "example": "Anyway, let’s go.",
+      "exampleJa": "とにかく、行きましょう。",
+      "id": 89,
+      "ja": "とにかく／それはさておき"
+    },
+    {
+      "en": "That reminds me.",
+      "example": "Oh, that reminds me.",
+      "exampleJa": "ああ、それで思い出しました。",
+      "id": 90,
+      "ja": "それで思い出しました"
+    },
+    {
+      "en": "Thank you so much.",
+      "example": "Thank you so much for today.",
+      "exampleJa": "今日は本当にありがとうございました。",
+      "id": 91,
+      "ja": "本当にありがとうございます"
+    },
+    {
+      "en": "You’re welcome.",
+      "example": "You’re welcome.",
+      "exampleJa": "どういたしまして。",
+      "id": 92,
+      "ja": "どういたしまして"
+    },
+    {
+      "en": "No, thank you.",
+      "example": "No, thank you. I’m good.",
+      "exampleJa": "いいえ、結構です。大丈夫です。",
+      "id": 93,
+      "ja": "いいえ、結構です"
+    },
+    {
+      "en": "Excuse me.",
+      "example": "Excuse me, where’s the station?",
+      "exampleJa": "すみません、駅はどこですか。",
+      "id": 94,
+      "ja": "すみません"
+    },
+    {
+      "en": "I’m sorry.",
+      "example": "I’m sorry I’m late.",
+      "exampleJa": "遅れてすみません。",
+      "id": 95,
+      "ja": "ごめんなさい"
+    },
+    {
+      "en": "That’s okay.",
+      "example": "That’s okay. Don’t worry.",
+      "exampleJa": "大丈夫ですよ。心配しないで。",
+      "id": 96,
+      "ja": "大丈夫ですよ"
+    },
+    {
+      "en": "Take care.",
+      "example": "Take care on your trip.",
+      "exampleJa": "旅行中は気をつけてください。",
+      "id": 97,
+      "ja": "お元気で／気をつけて"
+    },
+    {
+      "en": "See you later.",
+      "example": "See you later.",
+      "exampleJa": "また後で会いましょう。",
+      "id": 98,
+      "ja": "また後で"
+    },
+    {
+      "en": "Have a good day.",
+      "example": "Have a good day!",
+      "exampleJa": "よい一日をお過ごしください。",
+      "id": 99,
+      "ja": "よい一日を"
+    },
+    {
+      "en": "Nice to meet you.",
+      "example": "Nice to meet you, too.",
+      "exampleJa": "こちらこそ、はじめまして。",
+      "id": 100,
+      "ja": "はじめまして"
+    }
+  ],
+  "contractions": {
+    "aren't": "are not",
+    "can't": "can not",
+    "cannot": "can not",
+    "couldn't": "could not",
+    "didn't": "did not",
+    "doesn't": "does not",
+    "don't": "do not",
+    "hadn't": "had not",
+    "hasn't": "has not",
+    "haven't": "have not",
+    "he'll": "he will",
+    "i'll": "i will",
+    "i'm": "i am",
+    "i've": "i have",
+    "isn't": "is not",
+    "it's": "it's",
+    "mustn't": "must not",
+    "she'll": "she will",
+    "shouldn't": "should not",
+    "they'll": "they will",
+    "they're": "they are",
+    "they've": "they have",
+    "wasn't": "was not",
+    "we'll": "we will",
+    "we're": "we are",
+    "we've": "we have",
+    "weren't": "were not",
+    "won't": "will not",
+    "wouldn't": "would not",
+    "you'll": "you will",
+    "you're": "you are",
+    "you've": "you have"
+  },
+  "intents": {
+    "1": [
+      [
+        "agree",
+        "賛成",
+        "いいですね。",
+        "daily",
+        "Let’s meet at ten.",
+        "10時に会いましょう。",
+        "提案に賛成する"
+      ],
+      [
+        "accept",
+        "承諾",
+        "それでお願いします。",
+        "hotel",
+        "Check-in at two?",
+        "2時のチェックインでいいですか？",
+        "提案を受ける"
+      ],
+      [
+        "anticipate",
+        "期待",
+        "楽しみですね。",
+        "food",
+        "Dinner at a new place?",
+        "新しいお店で夕食はどうですか？",
+        "期待を伝える"
+      ]
+    ],
+    "11": [
+      [
+        "well",
+        "元気",
+        "元気です。",
+        "daily",
+        "How are you?",
+        "元気ですか？",
+        "明るく答える"
+      ],
+      [
+        "decline",
+        "辞退",
+        "結構です。",
+        "food",
+        "More coffee?",
+        "コーヒーのおかわりはいかがですか？",
+        "柔らかく断る。I’m good, thanks. ならより丁寧。"
+      ],
+      [
+        "okay",
+        "無事",
+        "大丈夫です。",
+        "airport",
+        "Are you okay?",
+        "大丈夫ですか？",
+        "安心させる"
+      ]
+    ],
+    "26": [
+      [
+        "surprise",
+        "驚き",
+        "本当に！？",
+        "hotel",
+        "You got an upgrade!",
+        "お部屋がアップグレードされました！",
+        "驚きを伝える"
+      ],
+      [
+        "doubt",
+        "疑い",
+        "本当なの？",
+        "shopping",
+        "It needs no batteries.",
+        "電池は要りません。",
+        "確かめる気持ちで"
+      ],
+      [
+        "interest",
+        "関心",
+        "そうなんですか？",
+        "daily",
+        "I play guitar.",
+        "ギターを弾くんです。",
+        "興味を示す"
+      ],
+      [
+        "sad",
+        "落胆",
+        "本当ですか……",
+        "airport",
+        "Your flight is canceled.",
+        "あなたの便は欠航です。",
+        "残念な気持ちで"
+      ]
+    ],
+    "3": [
+      [
+        "understand",
+        "理解",
+        "なるほど。",
+        "airport",
+        "The gate is upstairs.",
+        "搭乗口は上の階です。",
+        "理解したことを伝える"
+      ],
+      [
+        "reason",
+        "納得",
+        "そういうことですね。",
+        "shopping",
+        "It’s handmade.",
+        "手作りなんです。",
+        "理由に納得する"
+      ],
+      [
+        "listen",
+        "相づち",
+        "そうなんですね。",
+        "daily",
+        "I work from home.",
+        "在宅勤務です。",
+        "話を受け止める"
+      ]
+    ],
+    "5": [
+      [
+        "accept",
+        "承諾",
+        "問題ありません。",
+        "hotel",
+        "Could you wait a minute?",
+        "少しお待ちいただけますか？",
+        "快く引き受ける"
+      ],
+      [
+        "forgive",
+        "許容",
+        "大丈夫ですよ。",
+        "daily",
+        "Sorry I’m late.",
+        "遅れてごめんなさい。",
+        "相手を安心させる"
+      ],
+      [
+        "thanks",
+        "返礼",
+        "どういたしまして。",
+        "shopping",
+        "Thanks for your help.",
+        "手伝ってくれてありがとう。",
+        "軽く応じる"
+      ]
+    ],
+    "6": [
+      [
+        "permission",
+        "許可",
+        "もちろんです。",
+        "daily",
+        "Can I borrow your pen?",
+        "ペンを借りてもいいですか？",
+        "快く許可する"
+      ],
+      [
+        "help",
+        "承諾",
+        "もちろんです。",
+        "airport",
+        "Could you help me?",
+        "手伝っていただけますか？",
+        "快く引き受ける"
+      ],
+      [
+        "reassure",
+        "安心",
+        "もちろんですよ。",
+        "hotel",
+        "Will my bag be safe?",
+        "私の荷物は安全ですか？",
+        "安心させる"
+      ]
+    ],
+    "91": [
+      [
+        "help",
+        "感謝",
+        "本当にありがとうございます。",
+        "airport",
+        "I found your bag.",
+        "バッグを見つけました。",
+        "助けへの感謝"
+      ],
+      [
+        "gift",
+        "贈り物",
+        "本当にありがとう。",
+        "daily",
+        "This is for you.",
+        "これ、あなたに。",
+        "贈り物への感謝"
+      ],
+      [
+        "service",
+        "お礼",
+        "本当にありがとうございます。",
+        "hotel",
+        "Your taxi is here.",
+        "タクシーが来ました。",
+        "サービスへの感謝"
+      ]
+    ],
+    "94": [
+      [
+        "attention",
+        "呼びかけ",
+        "すみません。",
+        "shopping",
+        "A clerk is nearby.",
+        "近くに店員がいます。",
+        "丁寧に声をかける"
+      ],
+      [
+        "pass",
+        "通行",
+        "失礼します。",
+        "airport",
+        "Someone blocks your way.",
+        "通路に人がいます。",
+        "丁寧に通してもらう"
+      ],
+      [
+        "repeat",
+        "聞き返し",
+        "すみません、もう一度お願いします。",
+        "daily",
+        "The meeting is at seven.",
+        "会議は7時です。",
+        "聞こえなかった場面。語尾を上げる。Could you say that again? も丁寧。"
+      ]
+    ],
+    "95": [
+      [
+        "apology",
+        "謝罪",
+        "ごめんなさい。",
+        "daily",
+        "You missed our meeting.",
+        "会議に来なかったね。",
+        "謝る"
+      ],
+      [
+        "sympathy",
+        "同情",
+        "それはお気の毒です。",
+        "hotel",
+        "I lost my passport.",
+        "パスポートをなくしました。",
+        "相手を気遣う"
+      ],
+      [
+        "repeat",
+        "聞き返し",
+        "すみません、もう一度。",
+        "food",
+        "It’s gnocchi.",
+        "ニョッキです。",
+        "聞き取れなかった場合。語尾を上げて聞き返す。"
+      ]
+    ],
+    "96": [
+      [
+        "forgive",
+        "許容",
+        "大丈夫ですよ。",
+        "food",
+        "Sorry about the wait.",
+        "お待たせしてすみません。",
+        "相手を安心させる"
+      ],
+      [
+        "accept",
+        "了承",
+        "それで大丈夫です。",
+        "hotel",
+        "Only twin rooms left.",
+        "ツインルームしか空いていません。",
+        "条件を受け入れる"
+      ],
+      [
+        "decline",
+        "辞退",
+        "結構です。",
+        "shopping",
+        "Would you like a bag?",
+        "袋は要りますか？",
+        "柔らかく辞退。断る意味を明確にするなら No, thanks.。"
+      ]
+    ]
+  },
+  "scenes": {
+    "100:airport": {
+      "answer": "Nice to meet you.",
+      "answer_ja": "はじめまして。",
+      "question": "Hi, I’m Alex.",
+      "question_ja": "こんにちは、アレックスです。"
+    },
+    "100:daily": {
+      "answer": "Nice to meet you.",
+      "answer_ja": "はじめまして。",
+      "question": "Hi, I’m your new neighbor.",
+      "question_ja": "こんにちは、越してきた者です。"
+    },
+    "100:food": {
+      "answer": "Nice to meet you.",
+      "answer_ja": "はじめまして。",
+      "question": "Hi, I’m your server, Kim.",
+      "question_ja": "こんにちは、担当のキムです。"
+    },
+    "100:hotel": {
+      "answer": "Nice to meet you.",
+      "answer_ja": "はじめまして。",
+      "question": "Hello, I’m Sam.",
+      "question_ja": "こんにちは、サムです。"
+    },
+    "100:shopping": {
+      "answer": "Nice to meet you.",
+      "answer_ja": "はじめまして。",
+      "question": "Hi, I’m Mia.",
+      "question_ja": "こんにちは、ミアです。"
+    },
+    "10:airport": {
+      "answer": "That’s right.",
+      "answer_ja": "そうです。",
+      "question": "This is our stop, right?",
+      "question_ja": "ここで降りるんだよね？"
+    },
+    "10:daily": {
+      "answer": "That’s right.",
+      "answer_ja": "そうです。",
+      "question": "You’re off tomorrow, right?",
+      "question_ja": "明日は休みだよね？"
+    },
+    "10:food": {
+      "answer": "That’s right.",
+      "answer_ja": "そうです。",
+      "question": "No onions, right?",
+      "question_ja": "玉ねぎ抜きですね？"
+    },
+    "10:hotel": {
+      "answer": "That’s right.",
+      "answer_ja": "そうです。",
+      "question": "Room twenty, right?",
+      "question_ja": "20号室ですね？"
+    },
+    "10:shopping": {
+      "answer": "That’s right.",
+      "answer_ja": "そうです。",
+      "question": "You wanted blue, right?",
+      "question_ja": "青をご希望でしたね？"
+    },
+    "11:airport": {
+      "answer": "I’m good, thanks.",
+      "answer_ja": "大丈夫です、ありがとうございます。",
+      "question": "Need a hand?",
+      "question_ja": "手伝いましょうか？"
+    },
+    "11:daily": {
+      "answer": "I’m good, thanks.",
+      "answer_ja": "元気だよ、ありがとう。",
+      "question": "How are you doing?",
+      "question_ja": "元気？"
+    },
+    "11:food": {
+      "answer": "I’m good, thanks.",
+      "answer_ja": "結構です、ありがとうございます。",
+      "question": "More coffee?",
+      "question_ja": "コーヒーのおかわりは？"
+    },
+    "11:hotel": {
+      "answer": "I’m good, thanks.",
+      "answer_ja": "結構です、ありがとうございます。",
+      "question": "Need another towel?",
+      "question_ja": "タオルをもう1枚いかがですか？"
+    },
+    "11:shopping": {
+      "answer": "I’m good, thanks.",
+      "answer_ja": "結構です、ありがとうございます。",
+      "question": "Need a bag?",
+      "question_ja": "袋は要りますか？"
+    },
+    "12:airport": {
+      "answer": "I’m fine, thanks.",
+      "answer_ja": "大丈夫です、ありがとう。",
+      "question": "Are you feeling sick?",
+      "question_ja": "気分が悪いの？"
+    },
+    "12:daily": {
+      "answer": "I’m fine, thanks.",
+      "answer_ja": "元気だよ、ありがとう。",
+      "question": "How are you?",
+      "question_ja": "元気？"
+    },
+    "12:food": {
+      "answer": "I’m fine, thanks.",
+      "answer_ja": "大丈夫です、ありがとう。",
+      "question": "Is everything okay?",
+      "question_ja": "何か問題はありませんか？"
+    },
+    "12:hotel": {
+      "answer": "I’m fine, thanks.",
+      "answer_ja": "大丈夫です、ありがとう。",
+      "question": "Did you sleep okay?",
+      "question_ja": "よく眠れた？"
+    },
+    "12:shopping": {
+      "answer": "I’m fine, thanks.",
+      "answer_ja": "大丈夫です、ありがとう。",
+      "question": "Are you okay?",
+      "question_ja": "大丈夫ですか？"
+    },
+    "13:airport": {
+      "answer": "I’m tired.",
+      "answer_ja": "疲れてるんだ。",
+      "question": "How was your flight?",
+      "question_ja": "フライトはどうだった？"
+    },
+    "13:daily": {
+      "answer": "I’m tired.",
+      "answer_ja": "疲れてるんだ。",
+      "question": "How was your day?",
+      "question_ja": "今日はどうだった？"
+    },
+    "13:food": {
+      "answer": "I’m tired.",
+      "answer_ja": "疲れてるんだ。",
+      "question": "What’s wrong?",
+      "question_ja": "どうしたの？"
+    },
+    "13:hotel": {
+      "answer": "I’m tired.",
+      "answer_ja": "疲れてるんだ。",
+      "question": "Want to go out?",
+      "question_ja": "出かける？"
+    },
+    "13:shopping": {
+      "answer": "I’m tired.",
+      "answer_ja": "疲れてるんだ。",
+      "question": "Want to keep shopping?",
+      "question_ja": "まだ買い物する？"
+    },
+    "14:airport": {
+      "answer": "I’m hungry.",
+      "answer_ja": "お腹が空いてるんだ。",
+      "question": "What’s wrong?",
+      "question_ja": "どうしたの？"
+    },
+    "14:daily": {
+      "answer": "I’m hungry.",
+      "answer_ja": "お腹が空いてるんだ。",
+      "question": "What’s wrong?",
+      "question_ja": "どうしたの？"
+    },
+    "14:hotel": {
+      "answer": "Yes, I’m hungry.",
+      "answer_ja": "うん、お腹が空いてるんだ。",
+      "question": "Want room service?",
+      "question_ja": "ルームサービスを頼む？"
+    },
+    "15:airport": {
+      "answer": "I’m thirsty.",
+      "answer_ja": "喉が渇いたんだ。",
+      "question": "Need a break?",
+      "question_ja": "休憩する？"
+    },
+    "15:daily": {
+      "answer": "I’m thirsty.",
+      "answer_ja": "喉が渇いたんだ。",
+      "question": "Why’d you stop?",
+      "question_ja": "どうして止まったの？"
+    },
+    "15:hotel": {
+      "answer": "Yes, I’m thirsty.",
+      "answer_ja": "うん、喉が渇いてるんだ。",
+      "question": "Want something to drink?",
+      "question_ja": "何か飲む？"
+    },
+    "16:airport": {
+      "answer": "I’m ready.",
+      "answer_ja": "準備できました。",
+      "question": "Ready to board?",
+      "question_ja": "搭乗の準備はできた？"
+    },
+    "16:daily": {
+      "answer": "I’m ready.",
+      "answer_ja": "準備できました。",
+      "question": "Shall we go?",
+      "question_ja": "行こうか？"
+    },
+    "16:food": {
+      "answer": "I’m ready.",
+      "answer_ja": "準備できました。",
+      "question": "Ready to order?",
+      "question_ja": "注文はお決まりですか？"
+    },
+    "16:hotel": {
+      "answer": "I’m ready.",
+      "answer_ja": "準備できました。",
+      "question": "Ready to leave?",
+      "question_ja": "出発の準備はできた？"
+    },
+    "16:shopping": {
+      "answer": "I’m ready.",
+      "answer_ja": "準備できました。",
+      "question": "Ready to pay?",
+      "question_ja": "お支払いの準備はできましたか？"
+    },
+    "17:airport": {
+      "answer": "Sorry, I’m busy.",
+      "answer_ja": "ごめん、忙しいんだ。",
+      "question": "Can you talk now?",
+      "question_ja": "今、話せる？"
+    },
+    "17:daily": {
+      "answer": "Sorry, I’m busy.",
+      "answer_ja": "ごめん、忙しいんだ。",
+      "question": "Got a minute?",
+      "question_ja": "ちょっと時間ある？"
+    },
+    "17:food": {
+      "answer": "Sorry, I’m busy.",
+      "answer_ja": "ごめん、忙しいんだ。",
+      "question": "Can you help now?",
+      "question_ja": "今手伝える？"
+    },
+    "17:hotel": {
+      "answer": "Sorry, I’m busy.",
+      "answer_ja": "ごめん、忙しいんだ。",
+      "question": "Coming downstairs?",
+      "question_ja": "下に来る？"
+    },
+    "17:shopping": {
+      "answer": "Sorry, I’m busy.",
+      "answer_ja": "ごめん、忙しいんだ。",
+      "question": "Can you come shopping?",
+      "question_ja": "買い物に来られる？"
+    },
+    "18:airport": {
+      "answer": "I’m free.",
+      "answer_ja": "時間があります。",
+      "question": "Can we meet before boarding?",
+      "question_ja": "搭乗前に会える？"
+    },
+    "18:daily": {
+      "answer": "I’m free.",
+      "answer_ja": "時間があります。",
+      "question": "Free tonight?",
+      "question_ja": "今夜は空いてる？"
+    },
+    "18:food": {
+      "answer": "I’m free.",
+      "answer_ja": "時間があります。",
+      "question": "Free for lunch?",
+      "question_ja": "お昼は空いてる？"
+    },
+    "18:hotel": {
+      "answer": "I’m free.",
+      "answer_ja": "時間があります。",
+      "question": "Are you free after checkout?",
+      "question_ja": "チェックアウト後は空いてる？"
+    },
+    "18:shopping": {
+      "answer": "I’m free.",
+      "answer_ja": "時間があります。",
+      "question": "Can you come shopping today?",
+      "question_ja": "今日買い物に来られる？"
+    },
+    "19:airport": {
+      "answer": "I’m worried.",
+      "answer_ja": "心配です。",
+      "question": "Our flight’s canceled.",
+      "question_ja": "飛行機が欠航だよ。"
+    },
+    "19:food": {
+      "answer": "I’m worried.",
+      "answer_ja": "心配です。",
+      "question": "He’s allergic to nuts.",
+      "question_ja": "彼はナッツアレルギーなんだ。"
+    },
+    "19:hotel": {
+      "answer": "I’m worried.",
+      "answer_ja": "心配です。",
+      "question": "We lost the key.",
+      "question_ja": "鍵をなくしたよ。"
+    },
+    "1:airport": {
+      "answer": "Sounds good.",
+      "answer_ja": "いいですね。",
+      "question": "Train at ten?",
+      "question_ja": "10時の電車はどう？"
+    },
+    "1:daily": {
+      "answer": "Sounds good.",
+      "answer_ja": "いいですね。",
+      "question": "Coffee later?",
+      "question_ja": "あとでコーヒーでも？"
+    },
+    "1:food": {
+      "answer": "Sounds good.",
+      "answer_ja": "いいですね。",
+      "question": "Dinner tonight?",
+      "question_ja": "今夜、夕食に行く？"
+    },
+    "1:hotel": {
+      "answer": "Sounds good.",
+      "answer_ja": "いいですね。",
+      "question": "Check in now?",
+      "question_ja": "今チェックインする？"
+    },
+    "1:shopping": {
+      "answer": "Sounds good.",
+      "answer_ja": "いいですね。",
+      "question": "Let’s get this one.",
+      "question_ja": "これにしよう。"
+    },
+    "20:airport": {
+      "answer": "I feel better.",
+      "answer_ja": "気分がよくなりました。",
+      "question": "Still feeling sick?",
+      "question_ja": "まだ気分が悪い？"
+    },
+    "20:daily": {
+      "answer": "I feel better.",
+      "answer_ja": "気分がよくなりました。",
+      "question": "How’s your cold?",
+      "question_ja": "風邪の具合はどう？"
+    },
+    "20:food": {
+      "answer": "I feel better.",
+      "answer_ja": "気分がよくなりました。",
+      "question": "Feeling better now?",
+      "question_ja": "もう気分はいい？"
+    },
+    "20:hotel": {
+      "answer": "I feel better.",
+      "answer_ja": "気分がよくなりました。",
+      "question": "How are you feeling now?",
+      "question_ja": "今は気分どう？"
+    },
+    "20:shopping": {
+      "answer": "I feel better.",
+      "answer_ja": "気分がよくなりました。",
+      "question": "Feeling better now?",
+      "question_ja": "もう気分はいい？"
+    },
+    "21:airport": {
+      "answer": "I’m good, thanks.",
+      "answer_ja": "元気です、ありがとう。",
+      "question": "Hi! How are you?",
+      "question_ja": "こんにちは、元気？"
+    },
+    "21:daily": {
+      "answer": "I’m good, thanks.",
+      "answer_ja": "元気です、ありがとう。",
+      "question": "How are you?",
+      "question_ja": "元気？"
+    },
+    "21:food": {
+      "answer": "I’m good, thanks.",
+      "answer_ja": "元気です、ありがとう。",
+      "question": "Hi! How are you?",
+      "question_ja": "こんにちは、元気？"
+    },
+    "21:hotel": {
+      "answer": "I’m good, thanks.",
+      "answer_ja": "元気です、ありがとう。",
+      "question": "Morning! How are you?",
+      "question_ja": "おはよう、元気？"
+    },
+    "21:shopping": {
+      "answer": "I’m good, thanks.",
+      "answer_ja": "元気です、ありがとう。",
+      "question": "Hello! How are you?",
+      "question_ja": "こんにちは、お元気ですか？"
+    },
+    "22:airport": {
+      "answer": "Me too.",
+      "answer_ja": "私も。",
+      "question": "Bus. How about you?",
+      "question_ja": "バスだよ。君は？"
+    },
+    "22:daily": {
+      "answer": "I’m good too.",
+      "answer_ja": "私も元気。",
+      "question": "Good. How about you?",
+      "question_ja": "元気だよ。君は？"
+    },
+    "22:food": {
+      "answer": "Salad, please.",
+      "answer_ja": "サラダにします。",
+      "question": "I’ll have soup. How about you?",
+      "question_ja": "スープにするよ。君は？"
+    },
+    "22:hotel": {
+      "answer": "Same here.",
+      "answer_ja": "私も。",
+      "question": "Twin room. How about you?",
+      "question_ja": "ツインの部屋だよ。君は？"
+    },
+    "22:shopping": {
+      "answer": "I like red.",
+      "answer_ja": "私は赤が好き。",
+      "question": "I like blue. How about you?",
+      "question_ja": "青が好き。君は？"
+    },
+    "23:airport": {
+      "answer": "A boarding pass.",
+      "answer_ja": "搭乗券です。",
+      "question": "What’s this?",
+      "question_ja": "これは何ですか？"
+    },
+    "23:daily": {
+      "answer": "It’s a gift.",
+      "answer_ja": "プレゼントだよ。",
+      "question": "What’s this?",
+      "question_ja": "これは何？"
+    },
+    "23:food": {
+      "answer": "It’s miso soup.",
+      "answer_ja": "味噌汁です。",
+      "question": "What’s this?",
+      "question_ja": "これは何ですか？"
+    },
+    "23:hotel": {
+      "answer": "Your room key.",
+      "answer_ja": "お部屋の鍵です。",
+      "question": "What’s this?",
+      "question_ja": "これは何ですか？"
+    },
+    "23:shopping": {
+      "answer": "It’s a phone case.",
+      "answer_ja": "スマホケースです。",
+      "question": "What’s this?",
+      "question_ja": "これは何ですか？"
+    },
+    "24:airport": {
+      "answer": "The train’s full.",
+      "answer_ja": "電車は満席です。",
+      "question": "What do you mean?",
+      "question_ja": "どういう意味ですか？"
+    },
+    "24:daily": {
+      "answer": "I can’t come.",
+      "answer_ja": "行けないんだ。",
+      "question": "What do you mean?",
+      "question_ja": "どういう意味？"
+    },
+    "24:food": {
+      "answer": "We’re out of soup.",
+      "answer_ja": "スープが売り切れです。",
+      "question": "What do you mean?",
+      "question_ja": "どういう意味ですか？"
+    },
+    "24:hotel": {
+      "answer": "No rooms left.",
+      "answer_ja": "空室がありません。",
+      "question": "What do you mean?",
+      "question_ja": "どういう意味ですか？"
+    },
+    "24:shopping": {
+      "answer": "It’s not for sale.",
+      "answer_ja": "非売品です。",
+      "question": "What do you mean?",
+      "question_ja": "どういう意味ですか？"
+    },
+    "25:airport": {
+      "answer": "Yes. This is it.",
+      "answer_ja": "はい、ここです。",
+      "question": "Are you sure?",
+      "question_ja": "本当ですか？"
+    },
+    "25:daily": {
+      "answer": "Yes, I’m sure.",
+      "answer_ja": "うん、間違いないよ。",
+      "question": "Are you sure?",
+      "question_ja": "本当に？"
+    },
+    "25:food": {
+      "answer": "Yes. It’s not spicy.",
+      "answer_ja": "はい、辛くありません。",
+      "question": "Are you sure?",
+      "question_ja": "本当ですか？"
+    },
+    "25:hotel": {
+      "answer": "Yes, breakfast is free.",
+      "answer_ja": "はい、朝食は無料です。",
+      "question": "Are you sure?",
+      "question_ja": "間違いないですか？"
+    },
+    "25:shopping": {
+      "answer": "Yes, it’s half price.",
+      "answer_ja": "はい、半額です。",
+      "question": "Are you sure?",
+      "question_ja": "本当ですか？"
+    },
+    "26:airport": {
+      "answer": "Really?",
+      "answer_ja": "本当ですか。",
+      "question": "We missed the train.",
+      "question_ja": "電車に乗り遅れたよ。"
+    },
+    "26:daily": {
+      "answer": "Really?",
+      "answer_ja": "本当ですか。",
+      "question": "I got the job!",
+      "question_ja": "仕事が決まったよ！"
+    },
+    "26:food": {
+      "answer": "Really?",
+      "answer_ja": "本当ですか。",
+      "question": "It’s all homemade.",
+      "question_ja": "全部手作りですよ。"
+    },
+    "26:hotel": {
+      "answer": "Really?",
+      "answer_ja": "本当ですか。",
+      "question": "We got a free upgrade.",
+      "question_ja": "無料で部屋をアップグレードしてもらったよ。"
+    },
+    "26:shopping": {
+      "answer": "Really?",
+      "answer_ja": "本当ですか。",
+      "question": "It costs just five dollars.",
+      "question_ja": "たった5ドルです。"
+    },
+    "27:airport": {
+      "answer": "Why not?",
+      "answer_ja": "いいね、そうしよう。",
+      "question": "Want to take a taxi?",
+      "question_ja": "タクシーに乗る？"
+    },
+    "27:daily": {
+      "answer": "Why not?",
+      "answer_ja": "いいね、そうしよう。",
+      "question": "Let’s go for a walk.",
+      "question_ja": "散歩しようよ。"
+    },
+    "27:food": {
+      "answer": "Why not?",
+      "answer_ja": "いいね、そうしよう。",
+      "question": "Pizza tonight?",
+      "question_ja": "今夜はピザにする？"
+    },
+    "27:hotel": {
+      "answer": "Why not?",
+      "answer_ja": "いいね、そうしよう。",
+      "question": "Want to try the pool?",
+      "question_ja": "プールに行ってみる？"
+    },
+    "27:shopping": {
+      "answer": "Why not?",
+      "answer_ja": "いいね、そうしよう。",
+      "question": "Want to look inside?",
+      "question_ja": "中を見てみる？"
+    },
+    "28:airport": {
+      "answer": "We missed our flight.",
+      "answer_ja": "飛行機に乗り遅れました。",
+      "question": "What happened?",
+      "question_ja": "どうしたんですか？"
+    },
+    "28:daily": {
+      "answer": "I fell down.",
+      "answer_ja": "転んだんだ。",
+      "question": "What happened?",
+      "question_ja": "どうしたの？"
+    },
+    "28:food": {
+      "answer": "I dropped my glass.",
+      "answer_ja": "グラスを落としました。",
+      "question": "What happened?",
+      "question_ja": "どうしたんですか？"
+    },
+    "28:hotel": {
+      "answer": "I lost my key.",
+      "answer_ja": "鍵をなくしました。",
+      "question": "What happened?",
+      "question_ja": "どうしたんですか？"
+    },
+    "28:shopping": {
+      "answer": "My card didn’t work.",
+      "answer_ja": "カードが使えませんでした。",
+      "question": "What happened?",
+      "question_ja": "どうしたんですか？"
+    },
+    "29:airport": {
+      "answer": "Where is it?",
+      "answer_ja": "それはどこですか。",
+      "question": "I found your ticket.",
+      "question_ja": "切符を見つけたよ。"
+    },
+    "29:daily": {
+      "answer": "Where is it?",
+      "answer_ja": "それはどこですか。",
+      "question": "I found your phone.",
+      "question_ja": "スマホを見つけたよ。"
+    },
+    "29:food": {
+      "answer": "Where is it?",
+      "answer_ja": "それはどこですか。",
+      "question": "There’s a good cafe nearby.",
+      "question_ja": "近くにいいカフェがあるよ。"
+    },
+    "29:hotel": {
+      "answer": "Where is it?",
+      "answer_ja": "それはどこですか。",
+      "question": "There’s a pool here.",
+      "question_ja": "ここにはプールがあるよ。"
+    },
+    "29:shopping": {
+      "answer": "Where is it?",
+      "answer_ja": "それはどこですか。",
+      "question": "We have a fitting room.",
+      "question_ja": "試着室がありますよ。"
+    },
+    "2:airport": {
+      "answer": "That’s great.",
+      "answer_ja": "それはいいですね。",
+      "question": "Our flight’s on time.",
+      "question_ja": "飛行機は定刻どおりだよ。"
+    },
+    "2:daily": {
+      "answer": "That’s great.",
+      "answer_ja": "それはいいですね。",
+      "question": "I got the job!",
+      "question_ja": "仕事が決まったよ！"
+    },
+    "2:food": {
+      "answer": "That’s great.",
+      "answer_ja": "それはいいですね。",
+      "question": "We got a window seat.",
+      "question_ja": "窓際の席が取れたよ。"
+    },
+    "2:hotel": {
+      "answer": "That’s great.",
+      "answer_ja": "それはいいですね。",
+      "question": "Our room’s ready.",
+      "question_ja": "部屋の準備ができたよ。"
+    },
+    "2:shopping": {
+      "answer": "That’s great.",
+      "answer_ja": "それはいいですね。",
+      "question": "It’s half price.",
+      "question_ja": "半額だよ。"
+    },
+    "30:airport": {
+      "answer": "Ten dollars.",
+      "answer_ja": "10ドルです。",
+      "question": "How much is it?",
+      "question_ja": "いくらですか？"
+    },
+    "30:daily": {
+      "answer": "About five dollars.",
+      "answer_ja": "5ドルくらいだよ。",
+      "question": "How much is it?",
+      "question_ja": "いくらなの？"
+    },
+    "30:food": {
+      "answer": "It’s fifteen dollars.",
+      "answer_ja": "15ドルです。",
+      "question": "How much is it?",
+      "question_ja": "いくらですか？"
+    },
+    "30:hotel": {
+      "answer": "A hundred dollars.",
+      "answer_ja": "100ドルです。",
+      "question": "How much is it?",
+      "question_ja": "いくらですか？"
+    },
+    "30:shopping": {
+      "answer": "It’s twenty dollars.",
+      "answer_ja": "20ドルです。",
+      "question": "How much is it?",
+      "question_ja": "いくらですか？"
+    },
+    "31:airport": {
+      "answer": "I don’t know.",
+      "answer_ja": "わかりません。",
+      "question": "What time’s the train?",
+      "question_ja": "電車は何時？"
+    },
+    "31:daily": {
+      "answer": "I don’t know.",
+      "answer_ja": "わかりません。",
+      "question": "Where’s my phone?",
+      "question_ja": "スマホはどこ？"
+    },
+    "31:hotel": {
+      "answer": "I don’t know.",
+      "answer_ja": "わかりません。",
+      "question": "Where’s the pool?",
+      "question_ja": "プールはどこ？"
+    },
+    "31:shopping": {
+      "answer": "I don’t know.",
+      "answer_ja": "わかりません。",
+      "question": "How much is this?",
+      "question_ja": "これはいくら？"
+    },
+    "32:airport": {
+      "answer": "I’m not sure.",
+      "answer_ja": "確信がありません。",
+      "question": "Is this our train?",
+      "question_ja": "これが乗る電車かな？"
+    },
+    "32:daily": {
+      "answer": "I’m not sure.",
+      "answer_ja": "確信がありません。",
+      "question": "Is he coming?",
+      "question_ja": "彼は来るのかな？"
+    },
+    "32:hotel": {
+      "answer": "I’m not sure.",
+      "answer_ja": "確信がありません。",
+      "question": "Is breakfast included?",
+      "question_ja": "朝食は付いてる？"
+    },
+    "32:shopping": {
+      "answer": "I’m not sure.",
+      "answer_ja": "確信がありません。",
+      "question": "Will this fit?",
+      "question_ja": "これ、サイズが合うかな？"
+    },
+    "33:airport": {
+      "answer": "Sorry, no idea.",
+      "answer_ja": "ごめん、全然わからない。",
+      "question": "Which way is the gate?",
+      "question_ja": "搭乗口はどっち？"
+    },
+    "33:daily": {
+      "answer": "Sorry, no idea.",
+      "answer_ja": "ごめん、全然わからない。",
+      "question": "Where did he go?",
+      "question_ja": "彼はどこに行ったの？"
+    },
+    "33:hotel": {
+      "answer": "Sorry, no idea.",
+      "answer_ja": "ごめん、全然わからない。",
+      "question": "What’s the Wi-Fi password?",
+      "question_ja": "Wi-Fiのパスワードは？"
+    },
+    "33:shopping": {
+      "answer": "Sorry, no idea.",
+      "answer_ja": "ごめん、全然わからない。",
+      "question": "When does it close?",
+      "question_ja": "何時に閉まる？"
+    },
+    "34:airport": {
+      "answer": "Let me see.",
+      "answer_ja": "ええと／確認します。",
+      "question": "Where’s my ticket?",
+      "question_ja": "切符はどこ？"
+    },
+    "34:daily": {
+      "answer": "Let me see.",
+      "answer_ja": "ええと／確認します。",
+      "question": "When am I free?",
+      "question_ja": "いつ空いてるかな？"
+    },
+    "34:food": {
+      "answer": "Let me see.",
+      "answer_ja": "ええと／確認します。",
+      "question": "What looks good?",
+      "question_ja": "何がおいしそう？"
+    },
+    "34:hotel": {
+      "answer": "Let me see.",
+      "answer_ja": "ええと／確認します。",
+      "question": "Which room is ours?",
+      "question_ja": "私たちの部屋はどれ？"
+    },
+    "34:shopping": {
+      "answer": "Let me see.",
+      "answer_ja": "ええと／確認します。",
+      "question": "Do you have my size?",
+      "question_ja": "私のサイズはありますか？"
+    },
+    "35:airport": {
+      "answer": "Let me check.",
+      "answer_ja": "確認させてください。",
+      "question": "Is the train on time?",
+      "question_ja": "電車は定刻どおり？"
+    },
+    "35:daily": {
+      "answer": "Let me check.",
+      "answer_ja": "確認させてください。",
+      "question": "Are you free Friday?",
+      "question_ja": "金曜日は空いてる？"
+    },
+    "35:hotel": {
+      "answer": "Let me check.",
+      "answer_ja": "確認させてください。",
+      "question": "Is our room ready?",
+      "question_ja": "部屋の準備はできてる？"
+    },
+    "35:shopping": {
+      "answer": "Let me check.",
+      "answer_ja": "確認させてください。",
+      "question": "Is this on sale?",
+      "question_ja": "これはセール品ですか？"
+    },
+    "36:airport": {
+      "answer": "One more time, please.",
+      "answer_ja": "もう一度お願いします。",
+      "question": "Your seat’s twenty-three B.",
+      "question_ja": "座席は23Bです。"
+    },
+    "36:daily": {
+      "answer": "One more time, please.",
+      "answer_ja": "もう一度お願いします。",
+      "question": "I’ll be there at eight.",
+      "question_ja": "8時にそっちに着くよ。"
+    },
+    "36:food": {
+      "answer": "One more time, please.",
+      "answer_ja": "もう一度お願いします。",
+      "question": "It’s pronounced gnocchi.",
+      "question_ja": "ニョッキと発音します。"
+    },
+    "36:hotel": {
+      "answer": "One more time, please.",
+      "answer_ja": "もう一度お願いします。",
+      "question": "Room four thirty-two.",
+      "question_ja": "432号室です。"
+    },
+    "36:shopping": {
+      "answer": "One more time, please.",
+      "answer_ja": "もう一度お願いします。",
+      "question": "That’s thirty-three dollars.",
+      "question_ja": "33ドルです。"
+    },
+    "37:airport": {
+      "answer": "Could you say that again?",
+      "answer_ja": "もう一度言っていただけますか？",
+      "question": "The gate has changed.",
+      "question_ja": "搭乗口が変わりました。"
+    },
+    "37:daily": {
+      "answer": "Could you say that again?",
+      "answer_ja": "もう一度言っていただけますか？",
+      "question": "She’s coming at eight.",
+      "question_ja": "彼女は8時に来るよ。"
+    },
+    "37:food": {
+      "answer": "Could you say that again?",
+      "answer_ja": "もう一度言っていただけますか？",
+      "question": "Today’s special is curry.",
+      "question_ja": "今日のおすすめはカレーです。"
+    },
+    "37:hotel": {
+      "answer": "Could you say that again?",
+      "answer_ja": "もう一度言っていただけますか？",
+      "question": "Checkout’s at eleven.",
+      "question_ja": "チェックアウトは11時です。"
+    },
+    "37:shopping": {
+      "answer": "Could you say that again?",
+      "answer_ja": "もう一度言っていただけますか？",
+      "question": "It’s fifteen, not fifty.",
+      "question_ja": "50ではなく15です。"
+    },
+    "38:airport": {
+      "answer": "Slow down, please.",
+      "answer_ja": "ゆっくり話してください。",
+      "question": "Change trains at Central.",
+      "question_ja": "セントラル駅で乗り換えてください。"
+    },
+    "38:daily": {
+      "answer": "Slow down, please.",
+      "answer_ja": "ゆっくり話してください。",
+      "question": "I’ll call you after work.",
+      "question_ja": "仕事のあと電話するね。"
+    },
+    "38:food": {
+      "answer": "Slow down, please.",
+      "answer_ja": "ゆっくり話してください。",
+      "question": "Soup comes with bread.",
+      "question_ja": "スープにはパンが付きます。"
+    },
+    "38:hotel": {
+      "answer": "Slow down, please.",
+      "answer_ja": "ゆっくり話してください。",
+      "question": "Take the stairs upstairs.",
+      "question_ja": "階段で上の階へ行ってください。"
+    },
+    "38:shopping": {
+      "answer": "Slow down, please.",
+      "answer_ja": "ゆっくり話してください。",
+      "question": "The sale ends tomorrow.",
+      "question_ja": "セールは明日までです。"
+    },
+    "39:airport": {
+      "answer": "I understand.",
+      "answer_ja": "理解しました。",
+      "question": "You need two tickets.",
+      "question_ja": "切符が2枚必要です。"
+    },
+    "39:daily": {
+      "answer": "I understand.",
+      "answer_ja": "理解しました。",
+      "question": "I need some time.",
+      "question_ja": "少し時間が欲しいんだ。"
+    },
+    "39:food": {
+      "answer": "I understand.",
+      "answer_ja": "理解しました。",
+      "question": "We’re closing soon.",
+      "question_ja": "もうすぐ閉店です。"
+    },
+    "39:hotel": {
+      "answer": "I understand.",
+      "answer_ja": "理解しました。",
+      "question": "No smoking here.",
+      "question_ja": "ここは禁煙です。"
+    },
+    "39:shopping": {
+      "answer": "I understand.",
+      "answer_ja": "理解しました。",
+      "question": "We can’t take cash.",
+      "question_ja": "現金は使えません。"
+    },
+    "3:airport": {
+      "answer": "I see.",
+      "answer_ja": "なるほど。",
+      "question": "It’s platform two.",
+      "question_ja": "2番ホームです。"
+    },
+    "3:daily": {
+      "answer": "I see.",
+      "answer_ja": "なるほど。",
+      "question": "She’s working today.",
+      "question_ja": "彼女は今日仕事です。"
+    },
+    "3:food": {
+      "answer": "I see.",
+      "answer_ja": "なるほど。",
+      "question": "It’s a bit spicy.",
+      "question_ja": "少し辛いですよ。"
+    },
+    "3:hotel": {
+      "answer": "I see.",
+      "answer_ja": "なるほど。",
+      "question": "Breakfast starts at seven.",
+      "question_ja": "朝食は7時からです。"
+    },
+    "3:shopping": {
+      "answer": "I see.",
+      "answer_ja": "なるほど。",
+      "question": "Cash only.",
+      "question_ja": "現金のみです。"
+    },
+    "40:airport": {
+      "answer": "That makes sense.",
+      "answer_ja": "なるほど、納得です。",
+      "question": "Let’s avoid the rush.",
+      "question_ja": "混む時間を避けよう。"
+    },
+    "40:daily": {
+      "answer": "That makes sense.",
+      "answer_ja": "なるほど、納得です。",
+      "question": "Let’s wait until tomorrow.",
+      "question_ja": "明日まで待とう。"
+    },
+    "40:food": {
+      "answer": "That makes sense.",
+      "answer_ja": "なるほど、納得です。",
+      "question": "Let’s split the bill.",
+      "question_ja": "割り勘にしよう。"
+    },
+    "40:hotel": {
+      "answer": "That makes sense.",
+      "answer_ja": "なるほど、納得です。",
+      "question": "Let’s book ahead.",
+      "question_ja": "先に予約しよう。"
+    },
+    "40:shopping": {
+      "answer": "That makes sense.",
+      "answer_ja": "なるほど、納得です。",
+      "question": "Let’s compare prices first.",
+      "question_ja": "先に値段を比べよう。"
+    },
+    "41:airport": {
+      "answer": "Of course.",
+      "answer_ja": "もちろんです。",
+      "question": "Can you help me?",
+      "question_ja": "手伝っていただけますか？"
+    },
+    "41:daily": {
+      "answer": "Sure thing.",
+      "answer_ja": "もちろん。",
+      "question": "Can you help me?",
+      "question_ja": "手伝ってくれる？"
+    },
+    "41:food": {
+      "answer": "Sure. What’s wrong?",
+      "answer_ja": "もちろん。どうしましたか？",
+      "question": "Can you help me?",
+      "question_ja": "手伝っていただけますか？"
+    },
+    "41:hotel": {
+      "answer": "Of course.",
+      "answer_ja": "もちろんです。",
+      "question": "Can you help me?",
+      "question_ja": "手伝っていただけますか？"
+    },
+    "41:shopping": {
+      "answer": "Sure. What do you need?",
+      "answer_ja": "もちろん。何をお探しですか？",
+      "question": "Can you help me?",
+      "question_ja": "手伝っていただけますか？"
+    },
+    "42:airport": {
+      "answer": "Sure.",
+      "answer_ja": "もちろんです。",
+      "question": "Could you please move over?",
+      "question_ja": "少し詰めていただけますか？"
+    },
+    "42:daily": {
+      "answer": "Of course.",
+      "answer_ja": "もちろんです。",
+      "question": "Could you please close it?",
+      "question_ja": "それを閉めていただけますか？"
+    },
+    "42:food": {
+      "answer": "Right away.",
+      "answer_ja": "すぐにお持ちします。",
+      "question": "Could you please bring water?",
+      "question_ja": "水を持ってきていただけますか？"
+    },
+    "42:hotel": {
+      "answer": "Of course.",
+      "answer_ja": "もちろんです。",
+      "question": "Could you please call reception?",
+      "question_ja": "フロントに電話していただけますか？"
+    },
+    "42:shopping": {
+      "answer": "Certainly.",
+      "answer_ja": "かしこまりました。",
+      "question": "Could you please check this?",
+      "question_ja": "これを確認していただけますか？"
+    },
+    "43:airport": {
+      "answer": "Please wait a moment.",
+      "answer_ja": "少々お待ちください。",
+      "question": "Can I board now?",
+      "question_ja": "もう搭乗できますか？"
+    },
+    "43:daily": {
+      "answer": "Please wait a moment.",
+      "answer_ja": "少々お待ちください。",
+      "question": "Can we go now?",
+      "question_ja": "もう行ける？"
+    },
+    "43:food": {
+      "answer": "Please wait a moment.",
+      "answer_ja": "少々お待ちください。",
+      "question": "Is our table ready?",
+      "question_ja": "席の準備はできていますか？"
+    },
+    "43:hotel": {
+      "answer": "Please wait a moment.",
+      "answer_ja": "少々お待ちください。",
+      "question": "Can I check in?",
+      "question_ja": "チェックインできますか？"
+    },
+    "43:shopping": {
+      "answer": "Please wait a moment.",
+      "answer_ja": "少々お待ちください。",
+      "question": "Can I pay here?",
+      "question_ja": "ここで支払えますか？"
+    },
+    "44:airport": {
+      "answer": "Just a moment, please.",
+      "answer_ja": "少々お待ちください。",
+      "question": "Where’s my ticket?",
+      "question_ja": "切符はどこ？"
+    },
+    "44:daily": {
+      "answer": "Just a moment, please.",
+      "answer_ja": "少々お待ちください。",
+      "question": "Can you talk now?",
+      "question_ja": "今、話せる？"
+    },
+    "44:food": {
+      "answer": "Just a moment, please.",
+      "answer_ja": "少々お待ちください。",
+      "question": "Can I have the bill?",
+      "question_ja": "お会計をお願いします。"
+    },
+    "44:hotel": {
+      "answer": "Just a moment, please.",
+      "answer_ja": "少々お待ちください。",
+      "question": "Is my room ready?",
+      "question_ja": "私の部屋は用意できていますか？"
+    },
+    "44:shopping": {
+      "answer": "Just a moment, please.",
+      "answer_ja": "少々お待ちください。",
+      "question": "Do you have this size?",
+      "question_ja": "このサイズはありますか？"
+    },
+    "45:airport": {
+      "answer": "Thanks. Let me know.",
+      "answer_ja": "ありがとう。わかったら教えてね。",
+      "question": "I’ll check the train times.",
+      "question_ja": "電車の時刻を調べるよ。"
+    },
+    "45:daily": {
+      "answer": "Thanks. Let me know.",
+      "answer_ja": "ありがとう。わかったら教えてね。",
+      "question": "I’ll call her.",
+      "question_ja": "彼女に電話してみるよ。"
+    },
+    "45:food": {
+      "answer": "Thanks. Let me know.",
+      "answer_ja": "ありがとう。わかったら教えてね。",
+      "question": "I’ll check if they’re open.",
+      "question_ja": "営業してるか確認するよ。"
+    },
+    "45:hotel": {
+      "answer": "Thanks. Let me know.",
+      "answer_ja": "ありがとう。わかったら教えてね。",
+      "question": "I’ll ask about the room.",
+      "question_ja": "部屋のことを聞いてみるよ。"
+    },
+    "45:shopping": {
+      "answer": "Thanks. Let me know.",
+      "answer_ja": "ありがとう。わかったら教えてね。",
+      "question": "I’ll check the price.",
+      "question_ja": "値段を確認するよ。"
+    },
+    "46:airport": {
+      "answer": "Give me a second, please.",
+      "answer_ja": "ちょっと待ってください。",
+      "question": "Ready to board?",
+      "question_ja": "搭乗の準備はできた？"
+    },
+    "46:daily": {
+      "answer": "Give me a second, please.",
+      "answer_ja": "ちょっと待ってください。",
+      "question": "Can you come now?",
+      "question_ja": "今来られる？"
+    },
+    "46:food": {
+      "answer": "Give me a second, please.",
+      "answer_ja": "ちょっと待ってください。",
+      "question": "Ready to order?",
+      "question_ja": "注文はお決まりですか？"
+    },
+    "46:hotel": {
+      "answer": "Give me a second, please.",
+      "answer_ja": "ちょっと待ってください。",
+      "question": "Ready to check out?",
+      "question_ja": "チェックアウトの準備はできた？"
+    },
+    "46:shopping": {
+      "answer": "Give me a second, please.",
+      "answer_ja": "ちょっと待ってください。",
+      "question": "Found your wallet?",
+      "question_ja": "財布は見つかった？"
+    },
+    "47:airport": {
+      "answer": "Of course.",
+      "answer_ja": "もちろんです。",
+      "question": "Can I ask you about boarding?",
+      "question_ja": "搭乗について聞いてもいいですか？"
+    },
+    "47:daily": {
+      "answer": "Go ahead.",
+      "answer_ja": "どうぞ。",
+      "question": "Can I ask you a question?",
+      "question_ja": "質問してもいい？"
+    },
+    "47:food": {
+      "answer": "Sure.",
+      "answer_ja": "どうぞ。",
+      "question": "Can I ask you about this?",
+      "question_ja": "これについて聞いてもいいですか？"
+    },
+    "47:hotel": {
+      "answer": "Certainly.",
+      "answer_ja": "ええ、どうぞ。",
+      "question": "Can I ask you about checkout?",
+      "question_ja": "チェックアウトについて聞いてもいいですか？"
+    },
+    "47:shopping": {
+      "answer": "Of course.",
+      "answer_ja": "もちろんです。",
+      "question": "Can I ask you about returns?",
+      "question_ja": "返品について聞いてもいいですか？"
+    },
+    "48:airport": {
+      "answer": "Sure. What is it?",
+      "answer_ja": "いいよ。何？",
+      "question": "Can you do me a favor?",
+      "question_ja": "お願いを聞いてくれる？"
+    },
+    "48:daily": {
+      "answer": "Sure. What is it?",
+      "answer_ja": "いいですよ。何ですか？",
+      "question": "Could you do me a favor?",
+      "question_ja": "お願いを聞いてくれますか？"
+    },
+    "48:food": {
+      "answer": "Sure.",
+      "answer_ja": "いいよ。",
+      "question": "Can you do me a favor?",
+      "question_ja": "お願いを聞いてくれる？"
+    },
+    "48:hotel": {
+      "answer": "Of course.",
+      "answer_ja": "もちろんです。",
+      "question": "Could you do me a favor?",
+      "question_ja": "お願いを聞いていただけますか？"
+    },
+    "48:shopping": {
+      "answer": "What’s up?",
+      "answer_ja": "どうしたの？",
+      "question": "Can you do me a favor?",
+      "question_ja": "お願いを聞いてくれる？"
+    },
+    "49:airport": {
+      "answer": "Please go ahead.",
+      "answer_ja": "どうぞお先に。",
+      "question": "Can I get past?",
+      "question_ja": "通ってもいいですか？"
+    },
+    "49:daily": {
+      "answer": "Please go ahead.",
+      "answer_ja": "どうぞお先に。",
+      "question": "Can I start?",
+      "question_ja": "始めてもいいですか？"
+    },
+    "49:food": {
+      "answer": "Please go ahead.",
+      "answer_ja": "どうぞお先に。",
+      "question": "Can I order first?",
+      "question_ja": "先に注文してもいいですか？"
+    },
+    "49:hotel": {
+      "answer": "Please go ahead.",
+      "answer_ja": "どうぞお先に。",
+      "question": "Can I go in first?",
+      "question_ja": "先に入ってもいいですか？"
+    },
+    "49:shopping": {
+      "answer": "Please go ahead.",
+      "answer_ja": "どうぞお先に。",
+      "question": "Can I pay first?",
+      "question_ja": "先に支払ってもいいですか？"
+    },
+    "4:airport": {
+      "answer": "I got it.",
+      "answer_ja": "わかりました。",
+      "question": "Use the next exit.",
+      "question_ja": "次の出口を使ってください。"
+    },
+    "4:daily": {
+      "answer": "I got it.",
+      "answer_ja": "わかりました。",
+      "question": "Call me at six.",
+      "question_ja": "6時に電話してね。"
+    },
+    "4:food": {
+      "answer": "I got it.",
+      "answer_ja": "わかりました。",
+      "question": "Order at the counter.",
+      "question_ja": "カウンターで注文してください。"
+    },
+    "4:hotel": {
+      "answer": "I got it.",
+      "answer_ja": "わかりました。",
+      "question": "Keep this key.",
+      "question_ja": "この鍵を持っていてください。"
+    },
+    "4:shopping": {
+      "answer": "I got it.",
+      "answer_ja": "わかりました。",
+      "question": "Pay over there.",
+      "question_ja": "あちらで支払ってください。"
+    },
+    "50:airport": {
+      "answer": "Take your time.",
+      "answer_ja": "ゆっくりで大丈夫です。",
+      "question": "I can’t find my ticket.",
+      "question_ja": "切符が見つからないんだ。"
+    },
+    "50:daily": {
+      "answer": "Take your time.",
+      "answer_ja": "ゆっくりで大丈夫です。",
+      "question": "I’m not quite ready.",
+      "question_ja": "まだ準備ができていません。"
+    },
+    "50:food": {
+      "answer": "Take your time.",
+      "answer_ja": "ゆっくりで大丈夫です。",
+      "question": "I’m still choosing.",
+      "question_ja": "まだ選んでいます。"
+    },
+    "50:hotel": {
+      "answer": "Take your time.",
+      "answer_ja": "ゆっくりで大丈夫です。",
+      "question": "I’m still packing.",
+      "question_ja": "まだ荷造り中です。"
+    },
+    "50:shopping": {
+      "answer": "Take your time.",
+      "answer_ja": "ゆっくりで大丈夫です。",
+      "question": "I’m still looking.",
+      "question_ja": "まだ見ているところです。"
+    },
+    "51:airport": {
+      "answer": "I’d like to change seats.",
+      "answer_ja": "席を変更したいです。",
+      "question": "Can I help you?",
+      "question_ja": "ご用件は何ですか？"
+    },
+    "51:daily": {
+      "answer": "I’d like to stay home.",
+      "answer_ja": "家にいたいな。",
+      "question": "Any plans today?",
+      "question_ja": "今日は何か予定がある？"
+    },
+    "51:food": {
+      "answer": "I’d like to order now.",
+      "answer_ja": "注文したいです。",
+      "question": "Ready to order?",
+      "question_ja": "注文はお決まりですか？"
+    },
+    "51:hotel": {
+      "answer": "I’d like to check in.",
+      "answer_ja": "チェックインしたいです。",
+      "question": "Can I help you?",
+      "question_ja": "ご用件は何ですか？"
+    },
+    "51:shopping": {
+      "answer": "I’d like to try this.",
+      "answer_ja": "これを試したいです。",
+      "question": "Can I help you?",
+      "question_ja": "いらっしゃいませ。"
+    },
+    "52:airport": {
+      "answer": "I want to fly.",
+      "answer_ja": "飛行機で行きたい。",
+      "question": "Bus or plane?",
+      "question_ja": "バスと飛行機、どっち？"
+    },
+    "52:daily": {
+      "answer": "I want to go home.",
+      "answer_ja": "家に帰りたい。",
+      "question": "What do you want?",
+      "question_ja": "どうしたい？"
+    },
+    "52:food": {
+      "answer": "I want to eat pizza.",
+      "answer_ja": "ピザが食べたい。",
+      "question": "What sounds good?",
+      "question_ja": "何がおいしそう？"
+    },
+    "52:hotel": {
+      "answer": "I want to rest.",
+      "answer_ja": "休みたいな。",
+      "question": "What now?",
+      "question_ja": "これからどうする？"
+    },
+    "52:shopping": {
+      "answer": "I want to buy shoes.",
+      "answer_ja": "靴を買いたい。",
+      "question": "What do you need?",
+      "question_ja": "何が必要なの？"
+    },
+    "53:airport": {
+      "answer": "I need to change trains.",
+      "answer_ja": "乗り換えが必要なんだ。",
+      "question": "Going straight there?",
+      "question_ja": "直接そこへ行くの？"
+    },
+    "53:daily": {
+      "answer": "I need to work.",
+      "answer_ja": "仕事をしないと。",
+      "question": "Coming out?",
+      "question_ja": "出かける？"
+    },
+    "53:food": {
+      "answer": "I need to decide.",
+      "answer_ja": "決めないと。",
+      "question": "Ready to order?",
+      "question_ja": "注文はお決まりですか？"
+    },
+    "53:hotel": {
+      "answer": "I need to check out.",
+      "answer_ja": "チェックアウトしないと。",
+      "question": "What’s wrong?",
+      "question_ja": "どうしたの？"
+    },
+    "53:shopping": {
+      "answer": "I need to buy milk.",
+      "answer_ja": "牛乳を買わないと。",
+      "question": "Need anything?",
+      "question_ja": "何か必要？"
+    },
+    "54:airport": {
+      "answer": "I have to board.",
+      "answer_ja": "搭乗しないと。",
+      "question": "Can you stay?",
+      "question_ja": "まだいられる？"
+    },
+    "54:daily": {
+      "answer": "I have to work.",
+      "answer_ja": "仕事をしないと。",
+      "question": "Coming tonight?",
+      "question_ja": "今夜来る？"
+    },
+    "54:food": {
+      "answer": "I have to go.",
+      "answer_ja": "もう行かないと。",
+      "question": "Want more?",
+      "question_ja": "もっと食べる？"
+    },
+    "54:hotel": {
+      "answer": "I have to check out.",
+      "answer_ja": "チェックアウトしないと。",
+      "question": "Can you stay longer?",
+      "question_ja": "もう少しいられる？"
+    },
+    "54:shopping": {
+      "answer": "I have to pay first.",
+      "answer_ja": "先に支払わないと。",
+      "question": "Can you wait?",
+      "question_ja": "待ってくれる？"
+    },
+    "55:airport": {
+      "answer": "I’m going to fly.",
+      "answer_ja": "飛行機で行くつもり。",
+      "question": "What’s your plan?",
+      "question_ja": "どうする予定？"
+    },
+    "55:daily": {
+      "answer": "I’m going to stay home.",
+      "answer_ja": "家にいるつもり。",
+      "question": "Any plans tonight?",
+      "question_ja": "今夜は何か予定ある？"
+    },
+    "55:food": {
+      "answer": "I’m going to have soup.",
+      "answer_ja": "スープにするつもり。",
+      "question": "What will you have?",
+      "question_ja": "何にする？"
+    },
+    "55:hotel": {
+      "answer": "I’m going to check in.",
+      "answer_ja": "チェックインするつもり。",
+      "question": "What now?",
+      "question_ja": "これからどうする？"
+    },
+    "55:shopping": {
+      "answer": "I’m going to buy shoes.",
+      "answer_ja": "靴を買うつもり。",
+      "question": "What are you buying?",
+      "question_ja": "何を買うの？"
+    },
+    "56:airport": {
+      "answer": "I plan to fly.",
+      "answer_ja": "飛行機で行く予定。",
+      "question": "Any travel plans?",
+      "question_ja": "旅行の予定は？"
+    },
+    "56:daily": {
+      "answer": "I plan to rest.",
+      "answer_ja": "休む予定です。",
+      "question": "Any plans tomorrow?",
+      "question_ja": "明日は何か予定ある？"
+    },
+    "56:food": {
+      "answer": "I plan to come back.",
+      "answer_ja": "また来る予定です。",
+      "question": "Eating here again?",
+      "question_ja": "またここで食べる？"
+    },
+    "56:hotel": {
+      "answer": "I plan to stay longer.",
+      "answer_ja": "もっと長く滞在する予定です。",
+      "question": "Leaving tomorrow?",
+      "question_ja": "明日出発するの？"
+    },
+    "56:shopping": {
+      "answer": "I plan to buy shoes.",
+      "answer_ja": "靴を買う予定。",
+      "question": "Buying anything today?",
+      "question_ja": "今日は何か買うの？"
+    },
+    "57:airport": {
+      "answer": "I hope so.",
+      "answer_ja": "そうだといいですね。",
+      "question": "Will we make it?",
+      "question_ja": "間に合うかな？"
+    },
+    "57:daily": {
+      "answer": "I hope so.",
+      "answer_ja": "そうだといいですね。",
+      "question": "Will it be sunny?",
+      "question_ja": "晴れるかな？"
+    },
+    "57:food": {
+      "answer": "I hope so.",
+      "answer_ja": "そうだといいですね。",
+      "question": "Will they have a table?",
+      "question_ja": "席は空いてるかな？"
+    },
+    "57:hotel": {
+      "answer": "I hope so.",
+      "answer_ja": "そうだといいですね。",
+      "question": "Will our room be ready?",
+      "question_ja": "部屋は準備できるかな？"
+    },
+    "57:shopping": {
+      "answer": "I hope so.",
+      "answer_ja": "そうだといいですね。",
+      "question": "Will it be on sale?",
+      "question_ja": "セールになるかな？"
+    },
+    "58:airport": {
+      "answer": "Maybe later, thanks.",
+      "answer_ja": "またあとで。ありがとう。",
+      "question": "Want a taxi now?",
+      "question_ja": "今タクシーに乗る？"
+    },
+    "58:daily": {
+      "answer": "Maybe later, thanks.",
+      "answer_ja": "またあとで。ありがとう。",
+      "question": "Want to talk?",
+      "question_ja": "話す？"
+    },
+    "58:food": {
+      "answer": "Maybe later, thanks.",
+      "answer_ja": "またあとで。ありがとう。",
+      "question": "Want dessert?",
+      "question_ja": "デザートはどう？"
+    },
+    "58:hotel": {
+      "answer": "Maybe later, thanks.",
+      "answer_ja": "またあとで。ありがとう。",
+      "question": "Want to swim now?",
+      "question_ja": "今泳ぐ？"
+    },
+    "58:shopping": {
+      "answer": "Maybe later, thanks.",
+      "answer_ja": "またあとで。ありがとう。",
+      "question": "Want to try it on?",
+      "question_ja": "試着する？"
+    },
+    "59:airport": {
+      "answer": "Not today, thanks.",
+      "answer_ja": "今日は結構です、ありがとう。",
+      "question": "Want to take a trip?",
+      "question_ja": "旅行に行く？"
+    },
+    "59:daily": {
+      "answer": "Not today, thanks.",
+      "answer_ja": "今日は結構です、ありがとう。",
+      "question": "Want to go running?",
+      "question_ja": "ランニングに行く？"
+    },
+    "59:food": {
+      "answer": "Not today, thanks.",
+      "answer_ja": "今日は結構です、ありがとう。",
+      "question": "Want to eat out?",
+      "question_ja": "外食する？"
+    },
+    "59:hotel": {
+      "answer": "Not today, thanks.",
+      "answer_ja": "今日は結構です、ありがとう。",
+      "question": "Want to use the pool?",
+      "question_ja": "プールに行く？"
+    },
+    "59:shopping": {
+      "answer": "Not today, thanks.",
+      "answer_ja": "今日は結構です、ありがとう。",
+      "question": "Want to go shopping?",
+      "question_ja": "買い物に行く？"
+    },
+    "5:airport": {
+      "answer": "No problem.",
+      "answer_ja": "問題ありません。",
+      "question": "Can you hold my bag?",
+      "question_ja": "荷物を持っていてくれる？"
+    },
+    "5:daily": {
+      "answer": "No problem.",
+      "answer_ja": "問題ありません。",
+      "question": "Sorry I’m late.",
+      "question_ja": "遅れてごめんね。"
+    },
+    "5:food": {
+      "answer": "No problem.",
+      "answer_ja": "問題ありません。",
+      "question": "Could you pass the salt?",
+      "question_ja": "塩を取っていただけますか？"
+    },
+    "5:hotel": {
+      "answer": "No problem.",
+      "answer_ja": "問題ありません。",
+      "question": "Can you wait here?",
+      "question_ja": "ここで待ってくれる？"
+    },
+    "5:shopping": {
+      "answer": "No problem.",
+      "answer_ja": "問題ありません。",
+      "question": "Could you hold this?",
+      "question_ja": "これを持っていただけますか？"
+    },
+    "60:airport": {
+      "answer": "I’ll try.",
+      "answer_ja": "やってみます。",
+      "question": "Can you get us seats?",
+      "question_ja": "席を取れる？"
+    },
+    "60:daily": {
+      "answer": "I’ll try.",
+      "answer_ja": "やってみます。",
+      "question": "Can you fix this?",
+      "question_ja": "これを直せる？"
+    },
+    "60:food": {
+      "answer": "I’ll try.",
+      "answer_ja": "やってみます。",
+      "question": "Can you cook this?",
+      "question_ja": "これを作れる？"
+    },
+    "60:hotel": {
+      "answer": "I’ll try.",
+      "answer_ja": "やってみます。",
+      "question": "Can you get another room?",
+      "question_ja": "別の部屋を取れる？"
+    },
+    "60:shopping": {
+      "answer": "I’ll try.",
+      "answer_ja": "やってみます。",
+      "question": "Can you find it cheaper?",
+      "question_ja": "もっと安いのを探せる？"
+    },
+    "61:airport": {
+      "answer": "Let’s go.",
+      "answer_ja": "行きましょう。",
+      "question": "The bus is here.",
+      "question_ja": "バスが来たよ。"
+    },
+    "61:daily": {
+      "answer": "Let’s go.",
+      "answer_ja": "行きましょう。",
+      "question": "Ready?",
+      "question_ja": "準備はいい？"
+    },
+    "61:food": {
+      "answer": "Let’s go.",
+      "answer_ja": "行きましょう。",
+      "question": "Our table’s ready.",
+      "question_ja": "席の準備ができたよ。"
+    },
+    "61:hotel": {
+      "answer": "Let’s go.",
+      "answer_ja": "行きましょう。",
+      "question": "Our taxi’s here.",
+      "question_ja": "タクシーが来たよ。"
+    },
+    "61:shopping": {
+      "answer": "Let’s go.",
+      "answer_ja": "行きましょう。",
+      "question": "The store’s open.",
+      "question_ja": "お店が開いたよ。"
+    },
+    "62:airport": {
+      "answer": "Let’s try.",
+      "answer_ja": "試してみましょう。",
+      "question": "Think we can make it?",
+      "question_ja": "間に合うと思う？"
+    },
+    "62:daily": {
+      "answer": "Let’s try.",
+      "answer_ja": "試してみましょう。",
+      "question": "Think it’ll work?",
+      "question_ja": "うまくいくと思う？"
+    },
+    "62:food": {
+      "answer": "Let’s try.",
+      "answer_ja": "試してみましょう。",
+      "question": "This looks good.",
+      "question_ja": "これ、おいしそう。"
+    },
+    "62:hotel": {
+      "answer": "Let’s try.",
+      "answer_ja": "試してみましょう。",
+      "question": "Can we check in early?",
+      "question_ja": "早めにチェックインできるかな？"
+    },
+    "62:shopping": {
+      "answer": "Let’s try.",
+      "answer_ja": "試してみましょう。",
+      "question": "Want to try it on?",
+      "question_ja": "試着してみる？"
+    },
+    "63:airport": {
+      "answer": "Sounds good.",
+      "answer_ja": "いいですね。",
+      "question": "How about the bus?",
+      "question_ja": "バスはどう？"
+    },
+    "63:daily": {
+      "answer": "Sounds good.",
+      "answer_ja": "いいですね。",
+      "question": "How about tomorrow?",
+      "question_ja": "明日はどう？"
+    },
+    "63:food": {
+      "answer": "Sounds good.",
+      "answer_ja": "いいですね。",
+      "question": "How about pizza?",
+      "question_ja": "ピザはどう？"
+    },
+    "63:hotel": {
+      "answer": "Sounds good.",
+      "answer_ja": "いいですね。",
+      "question": "How about a twin room?",
+      "question_ja": "ツインルームはどう？"
+    },
+    "63:shopping": {
+      "answer": "Sounds good.",
+      "answer_ja": "いいですね。",
+      "question": "How about this one?",
+      "question_ja": "これはどう？"
+    },
+    "64:airport": {
+      "answer": "Yes, please.",
+      "answer_ja": "はい、お願いします。",
+      "question": "Would you like a window seat?",
+      "question_ja": "窓側の席はいかがですか？"
+    },
+    "64:daily": {
+      "answer": "Yes, please.",
+      "answer_ja": "はい、お願いします。",
+      "question": "Would you like some tea?",
+      "question_ja": "お茶はいかがですか？"
+    },
+    "64:food": {
+      "answer": "Yes, please.",
+      "answer_ja": "はい、お願いします。",
+      "question": "Would you like some coffee?",
+      "question_ja": "コーヒーはいかがですか？"
+    },
+    "64:hotel": {
+      "answer": "Yes, please.",
+      "answer_ja": "はい、お願いします。",
+      "question": "Would you like breakfast?",
+      "question_ja": "朝食はいかがですか？"
+    },
+    "64:shopping": {
+      "answer": "Yes, please.",
+      "answer_ja": "はい、お願いします。",
+      "question": "Would you like a bag?",
+      "question_ja": "袋はいかがですか？"
+    },
+    "65:airport": {
+      "answer": "Yeah, let’s fly.",
+      "answer_ja": "うん、飛行機で行こう。",
+      "question": "Do you want to fly?",
+      "question_ja": "飛行機で行きたい？"
+    },
+    "65:daily": {
+      "answer": "Yeah, let’s go.",
+      "answer_ja": "うん、行こう。",
+      "question": "Do you want to go?",
+      "question_ja": "行きたい？"
+    },
+    "65:food": {
+      "answer": "Yes, I’m hungry.",
+      "answer_ja": "うん、お腹が空いた。",
+      "question": "Do you want to eat?",
+      "question_ja": "食べたい？"
+    },
+    "65:hotel": {
+      "answer": "Sure.",
+      "answer_ja": "いいね。",
+      "question": "Do you want to swim?",
+      "question_ja": "泳ぎたい？"
+    },
+    "65:shopping": {
+      "answer": "Sure, let’s go.",
+      "answer_ja": "うん、行こう。",
+      "question": "Do you want to shop?",
+      "question_ja": "買い物に行きたい？"
+    },
+    "66:airport": {
+      "answer": "Good idea.",
+      "answer_ja": "いいですね。",
+      "question": "Why don’t we take a bus?",
+      "question_ja": "バスで行かない？"
+    },
+    "66:daily": {
+      "answer": "Good idea.",
+      "answer_ja": "いいですね。",
+      "question": "Why don’t we walk?",
+      "question_ja": "歩かない？"
+    },
+    "66:food": {
+      "answer": "Good idea.",
+      "answer_ja": "いいですね。",
+      "question": "Why don’t we eat out?",
+      "question_ja": "外食しない？"
+    },
+    "66:hotel": {
+      "answer": "Good idea.",
+      "answer_ja": "いいですね。",
+      "question": "Why don’t we call reception?",
+      "question_ja": "フロントに電話しない？"
+    },
+    "66:shopping": {
+      "answer": "Good idea.",
+      "answer_ja": "いいですね。",
+      "question": "Why don’t we look around?",
+      "question_ja": "見て回らない？"
+    },
+    "67:airport": {
+      "answer": "Sounds like a plan.",
+      "answer_ja": "それでいきましょう。",
+      "question": "Let’s meet at the gate.",
+      "question_ja": "搭乗口で会おう。"
+    },
+    "67:daily": {
+      "answer": "Sounds like a plan.",
+      "answer_ja": "それでいきましょう。",
+      "question": "Let’s meet after work.",
+      "question_ja": "仕事のあと会おう。"
+    },
+    "67:food": {
+      "answer": "Sounds like a plan.",
+      "answer_ja": "それでいきましょう。",
+      "question": "Let’s eat at seven.",
+      "question_ja": "7時に食べよう。"
+    },
+    "67:hotel": {
+      "answer": "Sounds like a plan.",
+      "answer_ja": "それでいきましょう。",
+      "question": "Let’s meet in the lobby.",
+      "question_ja": "ロビーで会おう。"
+    },
+    "67:shopping": {
+      "answer": "Sounds like a plan.",
+      "answer_ja": "それでいきましょう。",
+      "question": "Let’s go shopping tomorrow.",
+      "question_ja": "明日買い物に行こう。"
+    },
+    "68:airport": {
+      "answer": "That works for me.",
+      "answer_ja": "それで都合がいいです。",
+      "question": "Train at eight?",
+      "question_ja": "8時の電車でどう？"
+    },
+    "68:daily": {
+      "answer": "That works for me.",
+      "answer_ja": "それで都合がいいです。",
+      "question": "Friday at six?",
+      "question_ja": "金曜6時はどう？"
+    },
+    "68:food": {
+      "answer": "That works for me.",
+      "answer_ja": "それで都合がいいです。",
+      "question": "Lunch at noon?",
+      "question_ja": "正午に昼食でどう？"
+    },
+    "68:hotel": {
+      "answer": "That works for me.",
+      "answer_ja": "それで都合がいいです。",
+      "question": "Checkout at ten?",
+      "question_ja": "10時にチェックアウトでどう？"
+    },
+    "68:shopping": {
+      "answer": "That works for me.",
+      "answer_ja": "それで都合がいいです。",
+      "question": "Meet outside at two?",
+      "question_ja": "2時に外で会う？"
+    },
+    "69:airport": {
+      "answer": "Either is fine.",
+      "answer_ja": "どちらでもいいです。",
+      "question": "Bus or train?",
+      "question_ja": "バスと電車、どっち？"
+    },
+    "69:daily": {
+      "answer": "Either is fine.",
+      "answer_ja": "どちらでもいいです。",
+      "question": "Tea or coffee?",
+      "question_ja": "紅茶とコーヒー、どちら？"
+    },
+    "69:food": {
+      "answer": "Either is fine.",
+      "answer_ja": "どちらでもいいです。",
+      "question": "Rice or bread?",
+      "question_ja": "ご飯とパン、どちら？"
+    },
+    "69:hotel": {
+      "answer": "Either is fine.",
+      "answer_ja": "どちらでもいいです。",
+      "question": "Twin or double?",
+      "question_ja": "ツインとダブル、どちら？"
+    },
+    "69:shopping": {
+      "answer": "Either is fine.",
+      "answer_ja": "どちらでもいいです。",
+      "question": "Blue or black?",
+      "question_ja": "青と黒、どちら？"
+    },
+    "6:airport": {
+      "answer": "Of course.",
+      "answer_ja": "もちろんです。",
+      "question": "Can I sit here?",
+      "question_ja": "ここに座ってもいいですか？"
+    },
+    "6:daily": {
+      "answer": "Of course.",
+      "answer_ja": "もちろんです。",
+      "question": "Can you help me?",
+      "question_ja": "手伝ってくれる？"
+    },
+    "6:food": {
+      "answer": "Of course.",
+      "answer_ja": "もちろんです。",
+      "question": "Can I have some water?",
+      "question_ja": "お水をいただけますか？"
+    },
+    "6:hotel": {
+      "answer": "Of course.",
+      "answer_ja": "もちろんです。",
+      "question": "Can I leave my bag?",
+      "question_ja": "荷物を預けてもいいですか？"
+    },
+    "6:shopping": {
+      "answer": "Of course.",
+      "answer_ja": "もちろんです。",
+      "question": "Can I try this on?",
+      "question_ja": "これを試着してもいいですか？"
+    },
+    "70:airport": {
+      "answer": "It’s up to you.",
+      "answer_ja": "お任せします。",
+      "question": "Should we take a taxi?",
+      "question_ja": "タクシーにする？"
+    },
+    "70:daily": {
+      "answer": "It’s up to you.",
+      "answer_ja": "お任せします。",
+      "question": "What should we do?",
+      "question_ja": "どうしようか？"
+    },
+    "70:food": {
+      "answer": "It’s up to you.",
+      "answer_ja": "お任せします。",
+      "question": "Where should we eat?",
+      "question_ja": "どこで食べる？"
+    },
+    "70:hotel": {
+      "answer": "It’s up to you.",
+      "answer_ja": "お任せします。",
+      "question": "Which hotel should we book?",
+      "question_ja": "どのホテルを予約する？"
+    },
+    "70:shopping": {
+      "answer": "It’s up to you.",
+      "answer_ja": "お任せします。",
+      "question": "Which one should we buy?",
+      "question_ja": "どっちを買おうか？"
+    },
+    "71:airport": {
+      "answer": "I’m on my way.",
+      "answer_ja": "今向かっているところ。",
+      "question": "Are you at the station?",
+      "question_ja": "もう駅に着いた？"
+    },
+    "71:daily": {
+      "answer": "I’m on my way.",
+      "answer_ja": "向かっているところです。",
+      "question": "Are you coming?",
+      "question_ja": "来る途中？"
+    },
+    "71:food": {
+      "answer": "I’m on my way.",
+      "answer_ja": "向かっているところです。",
+      "question": "Where are you?",
+      "question_ja": "今どこ？"
+    },
+    "71:hotel": {
+      "answer": "I’m on my way.",
+      "answer_ja": "向かっているところです。",
+      "question": "Are you near the hotel?",
+      "question_ja": "ホテルの近くにいる？"
+    },
+    "71:shopping": {
+      "answer": "I’m on my way.",
+      "answer_ja": "向かっているところです。",
+      "question": "Are you coming to the store?",
+      "question_ja": "お店に来るところ？"
+    },
+    "72:airport": {
+      "answer": "I’m back.",
+      "answer_ja": "戻りました。",
+      "question": "Are you still away?",
+      "question_ja": "まだ旅行中なの？"
+    },
+    "72:daily": {
+      "answer": "I’m back.",
+      "answer_ja": "戻りました。",
+      "question": "Are you still out?",
+      "question_ja": "まだ出先なの？"
+    },
+    "72:food": {
+      "answer": "I’m back.",
+      "answer_ja": "戻りました。",
+      "question": "Still in the restroom?",
+      "question_ja": "まだトイレにいるの？"
+    },
+    "72:hotel": {
+      "answer": "I’m back.",
+      "answer_ja": "戻りました。",
+      "question": "Still at breakfast?",
+      "question_ja": "まだ朝食中？"
+    },
+    "72:shopping": {
+      "answer": "I’m back.",
+      "answer_ja": "戻りました。",
+      "question": "Still out shopping?",
+      "question_ja": "まだ買い物中？"
+    },
+    "73:airport": {
+      "answer": "I’m leaving now.",
+      "answer_ja": "今出るところ。",
+      "question": "Still at home?",
+      "question_ja": "まだ家にいるの？"
+    },
+    "73:daily": {
+      "answer": "I’m leaving now.",
+      "answer_ja": "今出るところだよ。",
+      "question": "Going somewhere?",
+      "question_ja": "どこかに行くの？"
+    },
+    "73:food": {
+      "answer": "I’m leaving now.",
+      "answer_ja": "今出るところだよ。",
+      "question": "You’re not staying for dinner?",
+      "question_ja": "夕食は食べていかないの？"
+    },
+    "73:hotel": {
+      "answer": "I’m leaving now.",
+      "answer_ja": "今出るところだよ。",
+      "question": "Heading out?",
+      "question_ja": "出かけるの？"
+    },
+    "73:shopping": {
+      "answer": "I’m leaving now.",
+      "answer_ja": "今出るところだよ。",
+      "question": "Leaving the mall already?",
+      "question_ja": "もうモールを出るの？"
+    },
+    "74:airport": {
+      "answer": "I’m almost done.",
+      "answer_ja": "もうすぐ終わります。",
+      "question": "Got your tickets yet?",
+      "question_ja": "切符はもう取れた？"
+    },
+    "74:daily": {
+      "answer": "I’m almost done.",
+      "answer_ja": "もうすぐ終わります。",
+      "question": "Finished your work?",
+      "question_ja": "仕事は終わった？"
+    },
+    "74:food": {
+      "answer": "I’m almost done.",
+      "answer_ja": "もうすぐ終わります。",
+      "question": "Finished eating?",
+      "question_ja": "食べ終わった？"
+    },
+    "74:hotel": {
+      "answer": "I’m almost done.",
+      "answer_ja": "もうすぐ終わります。",
+      "question": "Finished packing?",
+      "question_ja": "荷造りは終わった？"
+    },
+    "74:shopping": {
+      "answer": "I’m almost done.",
+      "answer_ja": "もうすぐ終わります。",
+      "question": "Done shopping?",
+      "question_ja": "買い物は終わった？"
+    },
+    "75:airport": {
+      "answer": "I’m looking for gate two.",
+      "answer_ja": "2番搭乗口を探しています。",
+      "question": "Can I help you?",
+      "question_ja": "何かお困りですか？"
+    },
+    "75:daily": {
+      "answer": "I’m looking for my phone.",
+      "answer_ja": "スマホを探しているんだ。",
+      "question": "What are you doing?",
+      "question_ja": "何してるの？"
+    },
+    "75:food": {
+      "answer": "I’m looking for a cafe.",
+      "answer_ja": "カフェを探しています。",
+      "question": "Can I help you?",
+      "question_ja": "何かお困りですか？"
+    },
+    "75:hotel": {
+      "answer": "I’m looking for reception.",
+      "answer_ja": "フロントを探しています。",
+      "question": "Can I help you?",
+      "question_ja": "何かお困りですか？"
+    },
+    "75:shopping": {
+      "answer": "I’m looking for shoes.",
+      "answer_ja": "靴を探しています。",
+      "question": "Can I help you?",
+      "question_ja": "いらっしゃいませ。"
+    },
+    "76:airport": {
+      "answer": "I’m waiting for my friend.",
+      "answer_ja": "友達を待っているんだ。",
+      "question": "Who are you waiting for?",
+      "question_ja": "誰を待っているの？"
+    },
+    "76:daily": {
+      "answer": "I’m waiting for you.",
+      "answer_ja": "君を待っているんだ。",
+      "question": "What are you doing?",
+      "question_ja": "何してるの？"
+    },
+    "76:food": {
+      "answer": "I’m waiting for someone.",
+      "answer_ja": "人を待っています。",
+      "question": "Ready to order?",
+      "question_ja": "注文はお決まりですか？"
+    },
+    "76:hotel": {
+      "answer": "I’m waiting for a taxi.",
+      "answer_ja": "タクシーを待っています。",
+      "question": "Can I help you?",
+      "question_ja": "何かお困りですか？"
+    },
+    "76:shopping": {
+      "answer": "I’m waiting for my wife.",
+      "answer_ja": "妻を待っています。",
+      "question": "Need help?",
+      "question_ja": "何かお困りですか？"
+    },
+    "77:airport": {
+      "answer": "I’m working on our plans.",
+      "answer_ja": "旅行の計画を立てているんだ。",
+      "question": "What are you doing?",
+      "question_ja": "何してるの？"
+    },
+    "77:daily": {
+      "answer": "I’m working on my report.",
+      "answer_ja": "報告書を書いているんだ。",
+      "question": "What are you doing?",
+      "question_ja": "何してるの？"
+    },
+    "77:food": {
+      "answer": "I’m working on the menu.",
+      "answer_ja": "メニューを作っているんだ。",
+      "question": "What are you doing?",
+      "question_ja": "何してるの？"
+    },
+    "77:hotel": {
+      "answer": "I’m working on the booking.",
+      "answer_ja": "予約の手続きをしているんだ。",
+      "question": "What are you doing?",
+      "question_ja": "何してるの？"
+    },
+    "77:shopping": {
+      "answer": "I’m working on a list.",
+      "answer_ja": "リストを作っているんだ。",
+      "question": "What are you doing?",
+      "question_ja": "何してるの？"
+    },
+    "78:airport": {
+      "answer": "I just finished.",
+      "answer_ja": "たった今終わりました。",
+      "question": "Done booking the tickets?",
+      "question_ja": "切符の予約は終わった？"
+    },
+    "78:daily": {
+      "answer": "I just finished.",
+      "answer_ja": "たった今終わりました。",
+      "question": "Done with work?",
+      "question_ja": "仕事は終わった？"
+    },
+    "78:food": {
+      "answer": "I just finished.",
+      "answer_ja": "たった今終わりました。",
+      "question": "Finished your lunch?",
+      "question_ja": "昼食は食べ終わった？"
+    },
+    "78:hotel": {
+      "answer": "I just finished.",
+      "answer_ja": "たった今終わりました。",
+      "question": "Finished packing?",
+      "question_ja": "荷造りは終わった？"
+    },
+    "78:shopping": {
+      "answer": "I just finished.",
+      "answer_ja": "たった今終わりました。",
+      "question": "Done paying?",
+      "question_ja": "支払いは済んだ？"
+    },
+    "79:airport": {
+      "answer": "Sorry, I forgot.",
+      "answer_ja": "ごめん、忘れた。",
+      "question": "Did you book the tickets?",
+      "question_ja": "切符を予約した？"
+    },
+    "79:daily": {
+      "answer": "Sorry, I forgot.",
+      "answer_ja": "ごめん、忘れた。",
+      "question": "Did you call her?",
+      "question_ja": "彼女に電話した？"
+    },
+    "79:food": {
+      "answer": "Sorry, I forgot.",
+      "answer_ja": "ごめん、忘れた。",
+      "question": "Did you order drinks?",
+      "question_ja": "飲み物を注文した？"
+    },
+    "79:hotel": {
+      "answer": "Sorry, I forgot.",
+      "answer_ja": "ごめん、忘れた。",
+      "question": "Did you bring the key?",
+      "question_ja": "鍵は持ってきた？"
+    },
+    "79:shopping": {
+      "answer": "Sorry, I forgot.",
+      "answer_ja": "ごめん、忘れた。",
+      "question": "Did you buy milk?",
+      "question_ja": "牛乳を買った？"
+    },
+    "7:airport": {
+      "answer": "Not yet.",
+      "answer_ja": "まだです。",
+      "question": "Got your ticket?",
+      "question_ja": "切符は手に入れた？"
+    },
+    "7:daily": {
+      "answer": "Not yet.",
+      "answer_ja": "まだです。",
+      "question": "Ready?",
+      "question_ja": "準備できた？"
+    },
+    "7:food": {
+      "answer": "Not yet.",
+      "answer_ja": "まだです。",
+      "question": "Ready to order?",
+      "question_ja": "注文はお決まりですか？"
+    },
+    "7:hotel": {
+      "answer": "Not yet.",
+      "answer_ja": "まだです。",
+      "question": "Have you checked in?",
+      "question_ja": "チェックインは済んだ？"
+    },
+    "7:shopping": {
+      "answer": "Not yet.",
+      "answer_ja": "まだです。",
+      "question": "Found your size?",
+      "question_ja": "合うサイズは見つかった？"
+    },
+    "80:airport": {
+      "answer": "Yes, I remember.",
+      "answer_ja": "うん、覚えてるよ。",
+      "question": "Remember the gate number?",
+      "question_ja": "搭乗口の番号を覚えてる？"
+    },
+    "80:daily": {
+      "answer": "Yes, I remember.",
+      "answer_ja": "うん、覚えてるよ。",
+      "question": "Remember our first meeting?",
+      "question_ja": "初めて会った時を覚えてる？"
+    },
+    "80:food": {
+      "answer": "Yes, I remember.",
+      "answer_ja": "うん、覚えてるよ。",
+      "question": "Remember this place?",
+      "question_ja": "この店を覚えてる？"
+    },
+    "80:hotel": {
+      "answer": "Yes, I remember.",
+      "answer_ja": "うん、覚えてるよ。",
+      "question": "Remember our room number?",
+      "question_ja": "部屋番号を覚えてる？"
+    },
+    "80:shopping": {
+      "answer": "Yes, I remember.",
+      "answer_ja": "うん、覚えてるよ。",
+      "question": "Remember the price?",
+      "question_ja": "値段を覚えてる？"
+    },
+    "81:airport": {
+      "answer": "By the way, which gate?",
+      "answer_ja": "ところで、何番搭乗口？",
+      "question": "We’re ready to go.",
+      "question_ja": "出発の準備はできたよ。"
+    },
+    "81:daily": {
+      "answer": "By the way, call me.",
+      "answer_ja": "そうだ、電話してね。",
+      "question": "See you later.",
+      "question_ja": "またね。"
+    },
+    "81:food": {
+      "answer": "By the way, dessert’s free.",
+      "answer_ja": "ところで、デザートは無料だよ。",
+      "question": "That was good.",
+      "question_ja": "おいしかったね。"
+    },
+    "81:hotel": {
+      "answer": "By the way, breakfast’s included.",
+      "answer_ja": "ところで、朝食も付いてるよ。",
+      "question": "Our room looks nice.",
+      "question_ja": "部屋は良さそうだね。"
+    },
+    "81:shopping": {
+      "answer": "By the way, how much?",
+      "answer_ja": "ところで、いくら？",
+      "question": "I found a nice jacket.",
+      "question_ja": "いいジャケットを見つけたよ。"
+    },
+    "82:airport": {
+      "answer": "Actually, we’re taking a taxi.",
+      "answer_ja": "実はタクシーで行くんだ。",
+      "question": "We’re taking the bus, right?",
+      "question_ja": "バスで行くんだよね？"
+    },
+    "82:daily": {
+      "answer": "Actually, I’m working.",
+      "answer_ja": "実は仕事なんだ。",
+      "question": "You’re free tonight, right?",
+      "question_ja": "今夜は空いてるよね？"
+    },
+    "82:food": {
+      "answer": "Actually, I prefer tea.",
+      "answer_ja": "実は紅茶の方が好き。",
+      "question": "You like coffee, right?",
+      "question_ja": "コーヒー好きだよね？"
+    },
+    "82:hotel": {
+      "answer": "Actually, just one night.",
+      "answer_ja": "実は1泊だけです。",
+      "question": "You’re staying two nights?",
+      "question_ja": "2泊するの？"
+    },
+    "82:shopping": {
+      "answer": "Actually, the black one.",
+      "answer_ja": "実は黒い方です。",
+      "question": "You want the blue one?",
+      "question_ja": "青い方が欲しいの？"
+    },
+    "83:airport": {
+      "answer": "For example, by bus.",
+      "answer_ja": "例えばバスで。",
+      "question": "Any other ways to get there?",
+      "question_ja": "ほかに行く方法はある？"
+    },
+    "83:daily": {
+      "answer": "For example, take a walk.",
+      "answer_ja": "例えば散歩するのはどう？",
+      "question": "What could we do?",
+      "question_ja": "何ができるかな？"
+    },
+    "83:food": {
+      "answer": "For example, pizza and pasta.",
+      "answer_ja": "例えばピザやパスタ。",
+      "question": "What do they serve?",
+      "question_ja": "何が食べられるの？"
+    },
+    "83:hotel": {
+      "answer": "For example, free Wi-Fi.",
+      "answer_ja": "例えば無料Wi-Fiです。",
+      "question": "Any free services?",
+      "question_ja": "無料のサービスはありますか？"
+    },
+    "83:shopping": {
+      "answer": "For example, bags and shoes.",
+      "answer_ja": "例えばバッグや靴。",
+      "question": "What do they sell?",
+      "question_ja": "何を売っているの？"
+    },
+    "84:airport": {
+      "answer": "I think so.",
+      "answer_ja": "そう思います。",
+      "question": "Is this our train?",
+      "question_ja": "これが乗る電車かな？"
+    },
+    "84:daily": {
+      "answer": "I think so.",
+      "answer_ja": "そう思います。",
+      "question": "Will it rain tomorrow?",
+      "question_ja": "明日は雨かな？"
+    },
+    "84:food": {
+      "answer": "I think so.",
+      "answer_ja": "そう思います。",
+      "question": "Is that our order?",
+      "question_ja": "あれが私たちの注文かな？"
+    },
+    "84:hotel": {
+      "answer": "I think so.",
+      "answer_ja": "そう思います。",
+      "question": "Is breakfast included?",
+      "question_ja": "朝食は付いてるかな？"
+    },
+    "84:shopping": {
+      "answer": "I think so.",
+      "answer_ja": "そう思います。",
+      "question": "Will this fit me?",
+      "question_ja": "これ、私に合うかな？"
+    },
+    "85:airport": {
+      "answer": "I don’t think so.",
+      "answer_ja": "そうは思いません。",
+      "question": "Is the gate still open?",
+      "question_ja": "搭乗口はまだ開いてるかな？"
+    },
+    "85:daily": {
+      "answer": "I don’t think so.",
+      "answer_ja": "そうは思いません。",
+      "question": "Is he coming today?",
+      "question_ja": "彼は今日来るかな？"
+    },
+    "85:food": {
+      "answer": "I don’t think so.",
+      "answer_ja": "そうは思いません。",
+      "question": "Is this spicy?",
+      "question_ja": "これ辛いかな？"
+    },
+    "85:hotel": {
+      "answer": "I don’t think so.",
+      "answer_ja": "そうは思いません。",
+      "question": "Is the pool open now?",
+      "question_ja": "プールは今開いてるかな？"
+    },
+    "85:shopping": {
+      "answer": "I don’t think so.",
+      "answer_ja": "そうは思いません。",
+      "question": "Will it be cheaper tomorrow?",
+      "question_ja": "明日は安くなるかな？"
+    },
+    "86:airport": {
+      "answer": "It depends.",
+      "answer_ja": "場合によります。",
+      "question": "Is flying cheaper?",
+      "question_ja": "飛行機の方が安い？"
+    },
+    "86:daily": {
+      "answer": "It depends.",
+      "answer_ja": "場合によります。",
+      "question": "Can you come tomorrow?",
+      "question_ja": "明日来られる？"
+    },
+    "86:food": {
+      "answer": "It depends.",
+      "answer_ja": "場合によります。",
+      "question": "Is lunch included?",
+      "question_ja": "昼食は含まれてる？"
+    },
+    "86:hotel": {
+      "answer": "It depends.",
+      "answer_ja": "場合によります。",
+      "question": "Can we check in early?",
+      "question_ja": "早めにチェックインできる？"
+    },
+    "86:shopping": {
+      "answer": "It depends.",
+      "answer_ja": "場合によります。",
+      "question": "Can I return this?",
+      "question_ja": "これは返品できますか？"
+    },
+    "87:airport": {
+      "answer": "Busy, as usual.",
+      "answer_ja": "いつもどおり混んでたよ。",
+      "question": "How was your commute?",
+      "question_ja": "通勤はどうだった？"
+    },
+    "87:daily": {
+      "answer": "Busy, as usual.",
+      "answer_ja": "いつもどおり忙しいよ。",
+      "question": "How’s work?",
+      "question_ja": "仕事はどう？"
+    },
+    "87:food": {
+      "answer": "Black, as usual.",
+      "answer_ja": "いつもどおりブラックで。",
+      "question": "How do you take it?",
+      "question_ja": "コーヒーはどうしますか？"
+    },
+    "87:hotel": {
+      "answer": "Great, as usual.",
+      "answer_ja": "いつもどおり快適でした。",
+      "question": "How was your stay?",
+      "question_ja": "滞在はいかがでしたか？"
+    },
+    "87:shopping": {
+      "answer": "Slow, as usual.",
+      "answer_ja": "いつもどおり暇だよ。",
+      "question": "How’s business today?",
+      "question_ja": "今日の商売はどう？"
+    },
+    "88:airport": {
+      "answer": "So far, so good.",
+      "answer_ja": "今のところ順調です。",
+      "question": "How’s the trip going?",
+      "question_ja": "旅行は順調？"
+    },
+    "88:daily": {
+      "answer": "So far, so good.",
+      "answer_ja": "今のところ順調です。",
+      "question": "How’s the project going?",
+      "question_ja": "プロジェクトは順調？"
+    },
+    "88:food": {
+      "answer": "So far, so good.",
+      "answer_ja": "今のところ順調です。",
+      "question": "How’s the cooking going?",
+      "question_ja": "料理は順調？"
+    },
+    "88:hotel": {
+      "answer": "So far, so good.",
+      "answer_ja": "今のところ順調です。",
+      "question": "How’s your stay?",
+      "question_ja": "滞在はいかがですか？"
+    },
+    "88:shopping": {
+      "answer": "So far, so good.",
+      "answer_ja": "今のところ順調です。",
+      "question": "Any luck shopping?",
+      "question_ja": "買い物は順調？"
+    },
+    "89:airport": {
+      "answer": "Anyway, let’s go.",
+      "answer_ja": "とにかく行こう。",
+      "question": "We can talk later.",
+      "question_ja": "話はあとでできるよ。"
+    },
+    "89:daily": {
+      "answer": "Anyway, how are you?",
+      "answer_ja": "それはさておき、元気？",
+      "question": "I’m sorry about yesterday.",
+      "question_ja": "昨日はごめんね。"
+    },
+    "89:food": {
+      "answer": "Anyway, let’s eat now.",
+      "answer_ja": "とにかく今食べよう。",
+      "question": "We missed lunch.",
+      "question_ja": "昼食を食べ損ねたね。"
+    },
+    "89:hotel": {
+      "answer": "Anyway, let’s check in.",
+      "answer_ja": "とにかくチェックインしよう。",
+      "question": "That’s a long story.",
+      "question_ja": "それは長い話なんだ。"
+    },
+    "89:shopping": {
+      "answer": "Anyway, let’s keep looking.",
+      "answer_ja": "とにかく探し続けよう。",
+      "question": "It’s too expensive.",
+      "question_ja": "高すぎるね。"
+    },
+    "8:airport": {
+      "answer": "Not really.",
+      "answer_ja": "それほどでもないよ。",
+      "question": "Do you like flying?",
+      "question_ja": "飛行機に乗るのは好き？"
+    },
+    "8:daily": {
+      "answer": "Not really.",
+      "answer_ja": "それほどでもないよ。",
+      "question": "Do you watch TV?",
+      "question_ja": "テレビは見る？"
+    },
+    "8:food": {
+      "answer": "Not really.",
+      "answer_ja": "それほどでもないよ。",
+      "question": "Do you like spicy food?",
+      "question_ja": "辛いものは好き？"
+    },
+    "90:airport": {
+      "answer": "That reminds me. My passport!",
+      "answer_ja": "そうだ。パスポートも！",
+      "question": "Did you pack your charger?",
+      "question_ja": "充電器は荷物に入れた？"
+    },
+    "90:daily": {
+      "answer": "That reminds me. His birthday!",
+      "answer_ja": "そうだ。彼の誕生日！",
+      "question": "I saw Tom yesterday.",
+      "question_ja": "昨日トムに会ったよ。"
+    },
+    "90:food": {
+      "answer": "That reminds me. Eggs too!",
+      "answer_ja": "そうだ。卵も！",
+      "question": "We need some milk.",
+      "question_ja": "牛乳が必要だね。"
+    },
+    "90:hotel": {
+      "answer": "That reminds me. Checkout!",
+      "answer_ja": "そうだ。チェックアウトも！",
+      "question": "Breakfast ends at ten.",
+      "question_ja": "朝食は10時までだよ。"
+    },
+    "90:shopping": {
+      "answer": "That reminds me. My coupon!",
+      "answer_ja": "そうだ。クーポンも！",
+      "question": "Look, there’s a sale.",
+      "question_ja": "見て、セールだよ。"
+    },
+    "91:airport": {
+      "answer": "Thank you so much.",
+      "answer_ja": "本当にありがとうございます。",
+      "question": "I found your ticket.",
+      "question_ja": "切符を見つけました。"
+    },
+    "91:daily": {
+      "answer": "Thank you so much.",
+      "answer_ja": "本当にありがとうございます。",
+      "question": "This is for you.",
+      "question_ja": "これ、あなたに。"
+    },
+    "91:food": {
+      "answer": "Thank you so much.",
+      "answer_ja": "本当にありがとうございます。",
+      "question": "This dessert is on us.",
+      "question_ja": "このデザートはサービスです。"
+    },
+    "91:hotel": {
+      "answer": "Thank you so much.",
+      "answer_ja": "本当にありがとうございます。",
+      "question": "Here’s an extra blanket.",
+      "question_ja": "予備の毛布です。"
+    },
+    "91:shopping": {
+      "answer": "Thank you so much.",
+      "answer_ja": "本当にありがとうございます。",
+      "question": "I found your size.",
+      "question_ja": "合うサイズを見つけました。"
+    },
+    "92:airport": {
+      "answer": "You’re welcome.",
+      "answer_ja": "どういたしまして。",
+      "question": "Thanks for your help.",
+      "question_ja": "手伝ってくれてありがとう。"
+    },
+    "92:daily": {
+      "answer": "You’re welcome.",
+      "answer_ja": "どういたしまして。",
+      "question": "Thanks a lot.",
+      "question_ja": "どうもありがとう。"
+    },
+    "92:food": {
+      "answer": "You’re welcome.",
+      "answer_ja": "どういたしまして。",
+      "question": "Thanks for the meal.",
+      "question_ja": "食事をありがとう。"
+    },
+    "92:hotel": {
+      "answer": "You’re welcome.",
+      "answer_ja": "どういたしまして。",
+      "question": "Thanks for the extra towel.",
+      "question_ja": "タオルを追加してくれてありがとう。"
+    },
+    "92:shopping": {
+      "answer": "You’re welcome.",
+      "answer_ja": "どういたしまして。",
+      "question": "Thanks for finding my size.",
+      "question_ja": "サイズを探してくれてありがとう。"
+    },
+    "93:airport": {
+      "answer": "No, thank you.",
+      "answer_ja": "いいえ、結構です。",
+      "question": "Need a taxi?",
+      "question_ja": "タクシーは要りますか？"
+    },
+    "93:daily": {
+      "answer": "No, thank you.",
+      "answer_ja": "いいえ、結構です。",
+      "question": "Want some tea?",
+      "question_ja": "お茶はいかが？"
+    },
+    "93:food": {
+      "answer": "No, thank you.",
+      "answer_ja": "いいえ、結構です。",
+      "question": "More coffee?",
+      "question_ja": "コーヒーのおかわりは？"
+    },
+    "93:hotel": {
+      "answer": "No, thank you.",
+      "answer_ja": "いいえ、結構です。",
+      "question": "Would you like breakfast?",
+      "question_ja": "朝食はいかがですか？"
+    },
+    "93:shopping": {
+      "answer": "No, thank you.",
+      "answer_ja": "いいえ、結構です。",
+      "question": "Would you like a bag?",
+      "question_ja": "袋はいかがですか？"
+    },
+    "94:airport": {
+      "answer": "No, go ahead.",
+      "answer_ja": "空いています。どうぞ。",
+      "question": "Excuse me. Is this seat taken?",
+      "question_ja": "すみません。この席は空いていますか？"
+    },
+    "94:daily": {
+      "answer": "Of course.",
+      "answer_ja": "もちろんです。",
+      "question": "Excuse me. Can I pass?",
+      "question_ja": "すみません。通ってもいいですか？"
+    },
+    "94:food": {
+      "answer": "Of course.",
+      "answer_ja": "かしこまりました。",
+      "question": "Excuse me. The bill, please.",
+      "question_ja": "すみません。お会計をお願いします。"
+    },
+    "94:hotel": {
+      "answer": "Over there.",
+      "answer_ja": "あちらです。",
+      "question": "Excuse me. Where’s the elevator?",
+      "question_ja": "すみません。エレベーターはどこですか？"
+    },
+    "94:shopping": {
+      "answer": "Ten dollars.",
+      "answer_ja": "10ドルです。",
+      "question": "Excuse me. How much?",
+      "question_ja": "すみません。いくらですか？"
+    },
+    "95:airport": {
+      "answer": "I’m sorry. I overslept.",
+      "answer_ja": "ごめん、寝坊した。",
+      "question": "You missed the train?",
+      "question_ja": "電車に乗り遅れたの？"
+    },
+    "95:daily": {
+      "answer": "I’m sorry. My fault.",
+      "answer_ja": "ごめん。私のせいだ。",
+      "question": "You forgot our meeting.",
+      "question_ja": "打ち合わせを忘れたね。"
+    },
+    "95:food": {
+      "answer": "I’m so sorry.",
+      "answer_ja": "本当にすみません。",
+      "question": "You spilled my drink.",
+      "question_ja": "私の飲み物をこぼしたね。"
+    },
+    "95:hotel": {
+      "answer": "I’m sorry. I lost it.",
+      "answer_ja": "ごめんなさい。なくしました。",
+      "question": "Where’s the key?",
+      "question_ja": "鍵はどこ？"
+    },
+    "95:shopping": {
+      "answer": "I’m sorry.",
+      "answer_ja": "すみません。",
+      "question": "You broke this.",
+      "question_ja": "これを壊しましたね。"
+    },
+    "96:airport": {
+      "answer": "That’s okay.",
+      "answer_ja": "大丈夫ですよ。",
+      "question": "Sorry about the delay.",
+      "question_ja": "遅れてすみません。"
+    },
+    "96:daily": {
+      "answer": "That’s okay.",
+      "answer_ja": "大丈夫ですよ。",
+      "question": "Sorry I’m late.",
+      "question_ja": "遅れてごめんね。"
+    },
+    "96:food": {
+      "answer": "That’s okay.",
+      "answer_ja": "大丈夫ですよ。",
+      "question": "Sorry about the wait.",
+      "question_ja": "お待たせしてすみません。"
+    },
+    "96:hotel": {
+      "answer": "That’s okay.",
+      "answer_ja": "大丈夫ですよ。",
+      "question": "Sorry, no twin rooms.",
+      "question_ja": "すみません、ツインは満室です。"
+    },
+    "96:shopping": {
+      "answer": "That’s okay.",
+      "answer_ja": "大丈夫ですよ。",
+      "question": "Sorry, we’re out of blue.",
+      "question_ja": "すみません、青は品切れです。"
+    },
+    "97:airport": {
+      "answer": "Take care.",
+      "answer_ja": "気をつけてね。",
+      "question": "I’m off to the airport.",
+      "question_ja": "空港に行ってくるよ。"
+    },
+    "97:daily": {
+      "answer": "Take care.",
+      "answer_ja": "気をつけてね。",
+      "question": "I’m heading home.",
+      "question_ja": "家に帰るよ。"
+    },
+    "97:food": {
+      "answer": "Take care.",
+      "answer_ja": "気をつけてね。",
+      "question": "Thanks for dinner. Bye!",
+      "question_ja": "夕食をありがとう。またね！"
+    },
+    "97:hotel": {
+      "answer": "Take care.",
+      "answer_ja": "気をつけてね。",
+      "question": "I’m going home tomorrow.",
+      "question_ja": "明日、家に帰るよ。"
+    },
+    "97:shopping": {
+      "answer": "Take care.",
+      "answer_ja": "気をつけてね。",
+      "question": "Thanks. Bye!",
+      "question_ja": "ありがとう。さようなら！"
+    },
+    "98:airport": {
+      "answer": "See you later.",
+      "answer_ja": "またあとでね。",
+      "question": "Meet at the gate?",
+      "question_ja": "搭乗口で会おうか？"
+    },
+    "98:daily": {
+      "answer": "See you later.",
+      "answer_ja": "またあとでね。",
+      "question": "See you this evening.",
+      "question_ja": "今晩またね。"
+    },
+    "98:food": {
+      "answer": "See you later.",
+      "answer_ja": "またあとでね。",
+      "question": "See you at dinner.",
+      "question_ja": "夕食の時に会おう。"
+    },
+    "98:hotel": {
+      "answer": "See you later.",
+      "answer_ja": "またあとでね。",
+      "question": "I’ll be in the lobby.",
+      "question_ja": "ロビーにいるよ。"
+    },
+    "98:shopping": {
+      "answer": "See you later.",
+      "answer_ja": "またあとでね。",
+      "question": "I’ll meet you outside.",
+      "question_ja": "外で会おう。"
+    },
+    "99:airport": {
+      "answer": "Have a good day.",
+      "answer_ja": "よい一日を。",
+      "question": "Thanks for the ride.",
+      "question_ja": "乗せてくれてありがとう。"
+    },
+    "99:daily": {
+      "answer": "Have a good day.",
+      "answer_ja": "よい一日を。",
+      "question": "I’m off to work.",
+      "question_ja": "仕事に行ってくるね。"
+    },
+    "99:food": {
+      "answer": "Have a good day.",
+      "answer_ja": "よい一日を。",
+      "question": "Thanks for breakfast.",
+      "question_ja": "朝食をありがとう。"
+    },
+    "99:hotel": {
+      "answer": "Have a good day.",
+      "answer_ja": "よい一日を。",
+      "question": "Thanks for everything.",
+      "question_ja": "いろいろありがとうございました。"
+    },
+    "99:shopping": {
+      "answer": "Have a good day.",
+      "answer_ja": "よい一日を。",
+      "question": "Thanks for your help.",
+      "question_ja": "手伝ってくれてありがとう。"
+    },
+    "9:airport": {
+      "answer": "Exactly.",
+      "answer_ja": "そのとおりです。",
+      "question": "We change trains here, right?",
+      "question_ja": "ここで乗り換えるんだよね？"
+    },
+    "9:daily": {
+      "answer": "Exactly.",
+      "answer_ja": "そのとおりです。",
+      "question": "That’s what you meant?",
+      "question_ja": "そういう意味だったんだね？"
+    },
+    "9:food": {
+      "answer": "Exactly.",
+      "answer_ja": "そのとおりです。",
+      "question": "So we share this?",
+      "question_ja": "つまりこれを分け合うんだね？"
+    },
+    "9:hotel": {
+      "answer": "Exactly.",
+      "answer_ja": "そのとおりです。",
+      "question": "So breakfast is included?",
+      "question_ja": "つまり朝食込みなんですね？"
+    },
+    "9:shopping": {
+      "answer": "Exactly.",
+      "answer_ja": "そのとおりです。",
+      "question": "So it’s two for one?",
+      "question_ja": "つまり1個分の値段で2個なんですね？"
+    }
+  },
+  "version": "v4.2.5-beta"
+}

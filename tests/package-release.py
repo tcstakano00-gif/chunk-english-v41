@@ -66,6 +66,11 @@ backup[f'RESTORE-{version}.txt'] = (
 backup['PUBLIC-SHA256SUMS.txt'] = ledger(public)
 backup['SHA256SUMS.txt'] = ledger(backup)
 backup_zip = archive('complete-backup', backup)
-checksums = ledger({path.name: path.read_bytes() for path in (public_zip, backup_zip)})
+archives = [public_zip, backup_zip]
+native = {name.removeprefix('ios/'): data for name, data in sources.items() if name.startswith('ios/')}
+if native:
+    native['VERSION.txt'] = release_marker
+    archives.append(archive('ios-prototype', native))
+checksums = ledger({path.name: path.read_bytes() for path in archives})
 (destination / 'SHA256SUMS.txt').write_bytes(checksums)
 print(checksums.decode(), end='')
